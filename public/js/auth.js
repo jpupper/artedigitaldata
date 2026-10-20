@@ -1,9 +1,16 @@
 function getToken() {
-  return localStorage.getItem('artedigitaldata_token');
+  // El SSO de JPCONNECT puede dejar el token como 'token' o 'fsc_token_jpi':
+  // leer s\u00f3lo la clave propia hac\u00eda que la app se creyera deslogueada y rebotara.
+  return localStorage.getItem('artedigitaldata_token')
+      || localStorage.getItem('token')
+      || localStorage.getItem('fsc_token_jpi')
+      || null;
 }
 
 function setToken(token) {
+  if (!token) { return; }
   localStorage.setItem('artedigitaldata_token', token);
+  try { localStorage.setItem('token', token); } catch (e) {}
 }
 
 function removeToken() {
@@ -80,7 +87,10 @@ function logout() {
 // "Iniciar Sesión" tampoco llevaba a ningún lado porque cortaba con isLoggedIn().
 // Ahora: se limpia el token muerto y se va al FORMULARIO con retorno a esta página.
 function urlLoginFsc(aviso) {
-  const redirectUrl = new URL(window.location.origin + window.location.pathname);
+  // Si estamos en una página de autenticación, el retorno es el INICIO:
+  // devolver a login.html arma el bucle login -> jpconnect -> login.
+  const enPaginaDeAuth = /login\.html|register\.html|reset-password\.html|forgot-password\.html/.test(window.location.pathname);
+  const redirectUrl = new URL(enPaginaDeAuth ? (CONFIG.BASE + '/') : window.location.pathname, window.location.origin);
   redirectUrl.searchParams.delete('token');
   redirectUrl.searchParams.delete('username');
   redirectUrl.searchParams.delete('userId');
@@ -124,7 +134,7 @@ function refrescarSesionSilenciosa() {
     sessionStorage.setItem('add_reauth_intentos', String(intentos + 1));
     sessionStorage.removeItem('fsc_sso_checked');   // destrabar el checkSSO de arranque
   } catch (e) { /* modo privado: seguimos */ }
-  var base = (window.CONFIG && CONFIG.FSCAUTH_API) || 'https://vps-4455523-x.dattaweb.com/fscauth/api';
+  var base = (window.CONFIG && CONFIG.FSCAUTH_API) || 'https://vps-4455523-x.dattaweb.com/jpconnect/api';
   var back = window.location.href.replace(/[?&](token|username|userId|ssoset)=[^&]*/g, '');
   window.location.href = `${base}/auth/sso-check?redirect=${encodeURIComponent(back)}`;
   return true;
@@ -229,9 +239,19 @@ async function syncSession() {
     const urlUsername = urlParams.get('username');
     const urlUserId = urlParams.get('userId');
 
-    if (urlToken && urlUsername) {
+    if (urlToken) {
         setToken(urlToken);
-        setUser({ username: urlUsername, id: urlUserId, _id: urlUserId });
+        if (urlUsername) {
+            setUser({ username: urlUsername, id: urlUserId, _id: urlUserId });
+        } else {
+            // Vino s\u00f3lo el token: se completa el perfil con el centralizador.
+            try {
+                fetch(CONFIG.FSCAUTH_API + '/auth/profile', { headers: { 'Authorization': 'Bearer ' + urlToken } })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (d) { if (d && d.user) { setUser(d.user); } })
+                    .catch(function () {});
+            } catch (e) {}
+        }
         // Volvemos bien del login: se resetean los contadores del rebote por sesión vencida.
         try {
             sessionStorage.removeItem('add_login_intentos');
@@ -279,7 +299,10 @@ async function syncSession() {
                         }
                     })
                     .catch(err => console.error("[AUTH] Error fetching profile updates:", err));
-            } else if (!urlParams.has('nosession')) {
+            } else if (!urlParams.has('nosession') && !/login\.html|register\.html|reset-password\.html|forgot-password\.html/.test(window.location.pathname)) {
+                // NO en las páginas de auth: el login de JPCONNECT ya se encarga. Si corre
+                // acá, sso-check devuelve al login con redirect=login.html y el usuario queda
+                // en un bucle donde "no loguea nunca".
                 checkSSO();
             }
         });
