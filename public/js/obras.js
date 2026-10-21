@@ -56,8 +56,8 @@ window.renderObras = function(posts) {
         </div>
         <div class="p-5 flex-1 flex flex-col">
           <div class="flex items-center gap-3 mb-3">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-cyan-500 text-black">
-              ${(p.author?.username || '?')[0].toUpperCase()}
+            <div class="w-8 h-8 rounded-full overflow-hidden border border-white/10 bg-white/5 shrink-0">
+              ${avatarMarkup(p)}
             </div>
             <div>
               <a href="${CONFIG.BASE}/profile.html?user=${p.author?.username}" class="text-sm font-medium text-cyan-400">

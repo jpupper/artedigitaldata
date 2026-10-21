@@ -34,7 +34,7 @@
   </main>
 
   <script src="js/config.js?v=6"></script>
-  <script src="js/auth.js?v=7"></script>
+  <script src="js/auth.js?v=10"></script>
   <script src="js/generative-avatar.js"></script>
   <script src="js/header.js?v=4"></script>
   <script src="js/tagging.js"></script>
@@ -54,6 +54,19 @@
       }
     }
 
+
+    // Foto de perfil del autor (antes se pintaba solo la inicial).
+    function avatarMarkup(p) {
+      const u = p.author || p.creador || p.creator || {};
+      if (window.GenerativeAvatar) {
+        return window.GenerativeAvatar.markup({ username: u.username, avatar: u.avatar }, { className: 'w-full h-full object-cover' });
+      }
+      const src = (typeof sanitizeUrl === 'function') ? sanitizeUrl(u.avatar) : u.avatar;
+      if (src) {
+        return '<img src="' + src + '" alt="' + (u.username || '') + '" class="w-full h-full object-cover">';
+      }
+      return '<div class="w-full h-full flex items-center justify-center text-xs font-bold text-gray-400">' + ((u.username || '?')[0].toUpperCase()) + '</div>';
+    }
 
     function renderObras(posts) {
       const container = document.getElementById('obras-container');
@@ -95,8 +108,8 @@
             </div>
             <div class="p-5 flex-1 flex flex-col">
               <div class="flex items-center gap-3 mb-3">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-cyan-500 text-black">
-                  ${(p.author?.username || '?')[0].toUpperCase()}
+                <div class="w-8 h-8 rounded-full overflow-hidden border border-white/10 bg-white/5 shrink-0">
+                  ${avatarMarkup(p)}
                 </div>
                 <div>
                   <a href="${CONFIG.BASE}/profile.html?user=${p.author?.username}" class="text-sm font-medium text-cyan-400">
