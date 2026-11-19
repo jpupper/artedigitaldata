@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/concurso.css">
+    <link rel="stylesheet" href="css/concurso.css?v=2">
     <link rel="stylesheet" href="css/tailwind.css">
     <link rel="stylesheet" href="css/fsc-ui.css?v=5">
   <!-- CAPA FONDO: cajas cuadradas + UI de vidrio fina sobre el fondo animado del
@@ -44,6 +44,24 @@
                     <button id="next-month-btn" onclick="navigateMonth(1)" class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:border-yellow-500/30 transition-all font-black text-sm uppercase tracking-widest disabled:opacity-30 disabled:cursor-not-allowed">
                         Siguiente <i class="fas fa-chevron-right ml-2"></i>
                     </button>
+                </div>
+
+                <!-- Panel de la EDICIÓN: tema, fechas y cuenta regresiva.
+                     Los datos salen de GET /posts/contest/config (src/config/concurso.ts). -->
+                <div class="cc-edicion" id="cc-edicion" hidden>
+                    <div class="cc-edicion-top">
+                        <div class="cc-edicion-izq">
+                            <span class="cc-pill" id="cc-estado"><span class="cc-dot"></span><span id="cc-estado-texto">Cargando</span></span>
+                            <span class="cc-tema-et">Tema</span>
+                            <span class="cc-tema" id="cc-tema">—</span>
+                        </div>
+                        <div class="cc-edicion-der">
+                            <div class="cc-cuenta" id="cc-cuenta">—<small id="cc-cuenta-et">Cierra en</small></div>
+                            <div class="cc-fechas" id="cc-fechas">—</div>
+                        </div>
+                    </div>
+                    <p class="cc-consigna" id="cc-consigna"></p>
+                    <div class="cc-cerrado-aviso" id="cc-aviso" hidden></div>
                 </div>
             </div>
         </section>
@@ -147,7 +165,13 @@
                             <div class="w-6 h-6 rounded-full bg-cyan-500/20 flex items-center justify-center shrink-0 border border-cyan-500/30">
                                 <span class="text-[10px] font-bold text-cyan-400">3</span>
                             </div>
-                            <p class="text-gray-400 text-sm">El ganador será el que más <i class="fas fa-heart text-red-500 mx-1"></i> obtenga al final del mes.</p>
+                            <p class="text-gray-400 text-sm" id="cc-regla-tema">La obra de esta edición es una propuesta de logo para Arte Digital Data.</p>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="w-6 h-6 rounded-full bg-cyan-500/20 flex items-center justify-center shrink-0 border border-cyan-500/30">
+                                <span class="text-[10px] font-bold text-cyan-400">4</span>
+                            </div>
+                            <p class="text-gray-400 text-sm">El ganador será el que más <i class="fas fa-heart text-red-500 mx-1"></i> obtenga al cierre de la edición.</p>
                         </li>
                     </ul>
                 </div>
@@ -157,8 +181,8 @@
                         <i class="fas fa-crown text-8xl text-yellow-500"></i>
                     </div>
                     <h3 class="text-lg font-black text-white mb-2 uppercase tracking-widest">Premio del Mes</h3>
-                    <p class="text-yellow-500 font-bold mb-4">Mención Especial + Badges</p>
-                    <p class="text-gray-400 text-xs leading-relaxed">El ganador recibirá una insignia exclusiva en su perfil y su obra será destacada en la home durante todo el mes siguiente.</p>
+                    <p class="text-yellow-500 font-bold mb-4 cc-premio" id="cc-premio">Mención Especial + Badges</p>
+                    <p class="text-gray-400 text-xs leading-relaxed" id="cc-premio-desc">El ganador recibirá una insignia exclusiva en su perfil y su obra será destacada en la home durante todo el mes siguiente.</p>
                 </div>
             </div>
         </div>
@@ -198,19 +222,42 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
     <script>
         const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-        const now = new Date();
-        const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-        const currentMonthDisplay = `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+        const ahoraPagina = new Date();
+        let currentMonth = `${ahoraPagina.getFullYear()}-${String(ahoraPagina.getMonth() + 1).padStart(2, '0')}`;
+        let currentMonthDisplay = `${monthNames[ahoraPagina.getMonth()]} ${ahoraPagina.getFullYear()}`;
+
+        // EDICIÓN vigente: fechas reales (19 nov → 27 dic 2026) definidas en
+        // src/config/concurso.ts y expuestas por GET /posts/contest/config.
+        let EDICION = null;
+        let cuentaTimer = null;
 
         let selectedMonth = currentMonth;
         let availableMonths = [];
 
-        document.addEventListener('DOMContentLoaded', () => {
+        function etiquetaMes(month) {
+            if (EDICION && month === EDICION.edicion) {
+                return `Edición ${EDICION.tema} · ${EDICION.fechasLabel.replace(/ de (\d{4})$/, ' $1')}`;
+            }
+            const [y, mo] = month.split('-');
+            const idx = parseInt(mo, 10) - 1;
+            return `${monthNames[idx] || mo} ${y}`;
+        }
+
+        function puedeParticipar() {
+            return isLoggedIn() && (!EDICION || EDICION.abierto === true);
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadEdicion();
+
             document.getElementById('month-display').innerText = currentMonthDisplay;
-            
-            if (isLoggedIn()) {
+
+            if (puedeParticipar()) {
                 document.getElementById('upload-section').classList.remove('hidden');
                 document.getElementById('login-prompt').classList.add('hidden');
+            } else {
+                document.getElementById('upload-section').classList.add('hidden');
+                document.getElementById('login-prompt').classList.toggle('hidden', !!(EDICION && !EDICION.abierto));
             }
 
             loadAvailableMonths();
@@ -220,6 +267,78 @@
                 enableTagging('description');
             }
         });
+
+        async function loadEdicion() {
+            try {
+                const res = await fetch(`${CONFIG.API_URL}/posts/contest/config`);
+                if (!res.ok) throw new Error('config no disponible');
+                EDICION = await res.json();
+                if (EDICION && EDICION.edicion) {
+                    currentMonth = EDICION.edicion;
+                    selectedMonth = EDICION.edicion;
+                    currentMonthDisplay = etiquetaMes(EDICION.edicion);
+                }
+            } catch (e) {
+                console.warn('No se pudo cargar la configuración del concurso:', e);
+                EDICION = null;
+            }
+            pintarEdicion();
+        }
+
+        function formatoCuenta(ms) {
+            const s = Math.max(0, Math.floor(ms / 1000));
+            const d = Math.floor(s / 86400);
+            const h = Math.floor((s % 86400) / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            const seg = s % 60;
+            const dos = (n) => String(n).padStart(2, '0');
+            return `${d}D ${dos(h)}:${dos(m)}:${dos(seg)}`;
+        }
+
+        function pintarEdicion() {
+            const panel = document.getElementById('cc-edicion');
+            if (!panel || !EDICION) return;
+            panel.hidden = false;
+
+            const pill = document.getElementById('cc-estado');
+            const pillTexto = document.getElementById('cc-estado-texto');
+            const cuenta = document.getElementById('cc-cuenta');
+            const cuentaEt = document.getElementById('cc-cuenta-et');
+            const aviso = document.getElementById('cc-aviso');
+
+            document.getElementById('cc-tema').innerText = EDICION.tema || 'Logo';
+            document.getElementById('cc-consigna').innerHTML = EDICION.consigna || '';
+            document.getElementById('cc-fechas').innerText = `Del ${EDICION.fechasLabel} · ${EDICION.zona}`;
+            document.getElementById('cc-premio').innerText = 'Logo oficial de Arte Digital Data';
+            document.getElementById('cc-premio-desc').innerText = EDICION.premio || '';
+
+            pill.className = 'cc-pill cc-pill-' + (EDICION.estado || 'abierto');
+            pillTexto.innerText = EDICION.estado === 'abierto' ? 'Abierto' : (EDICION.estado === 'proximo' ? 'Próximamente' : 'Cerrado');
+
+            if (EDICION.estado === 'cerrado') {
+                cuenta.innerHTML = 'Finalizado';
+                aviso.hidden = false;
+                aviso.innerText = `La edición ${EDICION.tema} ya cerró (${EDICION.fechasLabel}). No se reciben más obras: el ganador se define por los corazones acumulados.`;
+            } else if (EDICION.estado === 'proximo') {
+                cuenta.innerHTML = '—';
+                aviso.hidden = false;
+                aviso.innerText = `La edición ${EDICION.tema} va del ${EDICION.fechasLabel}.`;
+            } else {
+                aviso.hidden = true;
+                if (cuentaEt) cuentaEt.innerText = 'Cierra en';
+                const tick = () => {
+                    const restante = (EDICION.hastaMs || new Date(EDICION.hasta).getTime()) - Date.now();
+                    cuenta.innerHTML = `${formatoCuenta(restante)}<small>Cierra en</small>`;
+                    if (restante <= 0) {
+                        clearInterval(cuentaTimer);
+                        loadEdicion();
+                    }
+                };
+                tick();
+                clearInterval(cuentaTimer);
+                cuentaTimer = setInterval(tick, 1000);
+            }
+        }
 
         async function loadAvailableMonths() {
             try {
@@ -231,11 +350,9 @@
                 const selector = document.getElementById('month-selector');
                 selector.innerHTML = '<option value="">Seleccioná un mes...</option>';
                 availableMonths.forEach(m => {
-                    const [y, mo] = m.split('-');
-                    const label = `${monthNames[parseInt(mo)-1]} ${y}`;
                     const opt = document.createElement('option');
                     opt.value = m;
-                    opt.textContent = label;
+                    opt.textContent = etiquetaMes(m);
                     if (m === currentMonth) opt.selected = true;
                     selector.appendChild(opt);
                 });
@@ -264,20 +381,18 @@
         function jumpToMonth(month) {
             if (!month) return;
             selectedMonth = month;
-            const [y, mo] = month.split('-');
-            const label = `${monthNames[parseInt(mo)-1]} ${y}`;
-            document.getElementById('month-display').innerText = label;
+            document.getElementById('month-display').innerText = etiquetaMes(month);
             document.getElementById('month-selector').value = month;
-            
-            // Ocultar upload section si no es el mes actual
+
+            // El formulario sólo aparece en la edición vigente y con la ventana abierta
             const isCurrent = month === currentMonth;
-            document.getElementById('upload-section').classList.toggle('hidden', !isCurrent || !isLoggedIn());
-            if (!isCurrent) {
+            document.getElementById('upload-section').classList.toggle('hidden', !isCurrent || !puedeParticipar());
+            if (!isCurrent || (EDICION && !EDICION.abierto)) {
                 document.getElementById('login-prompt').classList.add('hidden');
             } else if (!isLoggedIn()) {
                 document.getElementById('login-prompt').classList.remove('hidden');
             }
-            
+
             updateNavButtons();
             loadContestEntries(month);
         }
@@ -503,7 +618,9 @@
                     }
                     const uploadData = await uploadRes.json();
 
-                    // 2. Crear Post del Concurso
+                    // 2. Crear Post del Concurso (la edición la valida el servidor:
+                    //    fuera de la ventana 19 nov → 27 dic devuelve 403)
+                    const edicionActual = EDICION && EDICION.edicion ? EDICION.edicion : currentMonth;
                     const postRes = await apiRequest('/posts', {
                         method: 'POST',
                         body: JSON.stringify({
@@ -511,12 +628,15 @@
                             description,
                             imageUrl: uploadData.url,
                             isContest: true,
-                            contestMonth: currentMonth,
-                            tags: ['concurso', currentMonth]
+                            contestMonth: edicionActual,
+                            tags: ['concurso', edicionActual]
                         })
                     });
 
-                    if (!postRes || !postRes.ok) throw new Error('Error al registrar tu participación.');
+                    if (!postRes || !postRes.ok) {
+                        const data = await postRes.json().catch(() => ({}));
+                        throw new Error(data.error || 'Error al registrar tu participación.');
+                    }
 
                     // Success
                     btn.innerHTML = '<i class="fas fa-check mr-2"></i>¡OBRA PUBLICADA!';
