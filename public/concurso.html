@@ -526,7 +526,7 @@
                 resetBorrarBtn();
                 btn.dataset.confirm = '1';
                 btn.classList.add('is-armed');
-                btn.innerHTML = '<i class="fas fa-trash-alt text-sm"></i><span>¿Borrar? tocá de nuevo</span>';
+                btn.innerHTML = '<i class="fas fa-trash-alt text-sm"></i><span>¿Borrar?</span>';
                 _borrarBtn = btn;
                 avisoConcurso('Tocá de nuevo el botón para borrar tu obra del concurso. No se puede deshacer.', 'warn');
                 _borrarTimer = setTimeout(resetBorrarBtn, 5000);
