@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/concurso.css?v=2">
+    <link rel="stylesheet" href="css/concurso.css?v=3">
     <link rel="stylesheet" href="css/tailwind.css">
     <link rel="stylesheet" href="css/fsc-ui.css?v=5">
   <!-- CAPA FONDO: cajas cuadradas + UI de vidrio fina sobre el fondo animado del
@@ -193,6 +193,7 @@
                 <div>
                     <h2 class="text-4xl font-black text-white uppercase tracking-tighter mb-2">Galería de Participantes</h2>
                     <p class="text-gray-500">Explorá las obras que están compitiendo este mes.</p>
+                    <p id="concurso-status" class="cc-status" role="status" aria-live="polite"></p>
                 </div>
                 <div class="flex items-center gap-4 bg-white/5 p-2 rounded-2xl border border-white/10">
                     <button class="px-5 py-2 rounded-xl bg-yellow-500 text-black font-black text-xs uppercase tracking-widest">Más Votados</button>
@@ -434,6 +435,9 @@
                 const isTop = index < 3;
                 const badgeColor = index === 0 ? 'bg-yellow-500' : (index === 1 ? 'bg-gray-300' : (index === 2 ? 'bg-orange-500' : 'bg-white/10'));
                 const icon = index === 0 ? 'fa-crown' : (index === 1 ? 'fa-medal' : (index === 2 ? 'fa-award' : 'fa-check'));
+                // Sólo el autor (o un admin) puede borrar su obra; el backend lo valida igual.
+                const autorId = entry.author && (entry.author._id || entry.author);
+                const puedeBorrar = isLoggedIn() && (autorId === getUserId() || isAdmin());
 
                 return `
                     <div class="group rounded-[2.5rem] overflow-hidden border border-white/5 bg-[#0d0d12]/60 hover:bg-[#0d0d12]/80 backdrop-blur-xl transition-all duration-500 hover:border-yellow-500/30 hover:shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col h-full card-cyber relative">
@@ -472,6 +476,10 @@
                                 <a href="post.html?id=${entry._id}" class="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-500 hover:text-cyan-400 hover:border-cyan-500/50 transition-all">
                                     <i class="fas fa-comment-alt text-sm"></i>
                                 </a>
+                                ${puedeBorrar ? `
+                                <button type="button" onclick="borrarEntrada('${entry._id}', this)" class="cc-borrar" title="Borrar mi obra" aria-label="Borrar mi obra">
+                                    <i class="fas fa-trash-alt text-sm"></i>
+                                </button>` : ''}
                             </div>
                             <a href="post.html?id=${entry._id}" class="text-[10px] font-black text-gray-600 uppercase tracking-[0.2em] hover:text-yellow-500 transition-colors">
                                 Detalles <i class="fas fa-chevron-right ml-1"></i>
@@ -480,6 +488,75 @@
                     </div>
                 `;
             }).join('');
+        }
+
+        // Línea de estado del concurso (reemplaza los alert() nativos: regla UI FSC)
+        let _avisoTimer = null;
+        function avisoConcurso(texto, tipo) {
+            const el = document.getElementById('concurso-status');
+            if (!el) return;
+            clearTimeout(_avisoTimer);
+            el.className = 'cc-status' + (tipo ? ' cc-status-' + tipo : '');
+            el.innerText = texto || '';
+            if (tipo === 'ok') {
+                _avisoTimer = setTimeout(() => { el.innerText = ''; el.className = 'cc-status'; }, 6000);
+            }
+        }
+
+        // Borrar la propia obra: doble click para confirmar (sin confirm() nativo)
+        let _borrarBtn = null;
+        let _borrarTimer = null;
+
+        function resetBorrarBtn() {
+            if (!_borrarBtn) return;
+            const b = _borrarBtn;
+            clearTimeout(_borrarTimer);
+            _borrarBtn = null;
+            _borrarTimer = null;
+            b.dataset.confirm = '';
+            b.classList.remove('is-armed');
+            b.disabled = false;
+            b.innerHTML = '<i class="fas fa-trash-alt text-sm"></i>';
+        }
+
+        async function borrarEntrada(id, btn) {
+            if (!isLoggedIn()) { showLogin(); return; }
+
+            if (btn.dataset.confirm !== '1') {
+                resetBorrarBtn();
+                btn.dataset.confirm = '1';
+                btn.classList.add('is-armed');
+                btn.innerHTML = '<i class="fas fa-trash-alt text-sm"></i><span>¿Borrar? tocá de nuevo</span>';
+                _borrarBtn = btn;
+                avisoConcurso('Tocá de nuevo el botón para borrar tu obra del concurso. No se puede deshacer.', 'warn');
+                _borrarTimer = setTimeout(resetBorrarBtn, 5000);
+                return;
+            }
+
+            clearTimeout(_borrarTimer);
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin text-sm"></i>';
+
+            try {
+                const res = await apiRequest(`/posts/${id}`, { method: 'DELETE' });
+                if (res && res.ok) {
+                    _borrarBtn = null;
+                    _borrarTimer = null;
+                    avisoConcurso('Obra borrada del concurso.', 'ok');
+                    await loadContestEntries(selectedMonth);
+                } else {
+                    let msg = 'No se pudo borrar la obra.';
+                    try {
+                        const data = await res.json();
+                        if (data && data.error) msg = data.error;
+                    } catch (e) {}
+                    avisoConcurso(msg, 'error');
+                    resetBorrarBtn();
+                }
+            } catch (err) {
+                avisoConcurso('Error al borrar: ' + (err.message || 'sin conexión'), 'error');
+                resetBorrarBtn();
+            }
         }
 
         let cropper;
@@ -523,7 +600,7 @@
                     };
                     reader.readAsDataURL(file);
                 } else {
-                    alert('Por favor, selecciona un archivo de imagen válido.');
+                    avisoConcurso('Seleccioná un archivo de imagen válido (PNG, JPG o WEBP).', 'error');
                 }
             };
 
@@ -578,7 +655,7 @@
                     // Aquí puedes decidir si quieres aplicar el recorte inmediatamente
                     // o si quieres que el usuario confirme.
                     // Por ahora, simplemente lo aplicaremos al enviar.
-                    alert('El recorte se aplicará al subir la imagen.');
+                    avisoConcurso('El recorte se aplicará al subir la imagen.', 'warn');
                 }
             });
 
@@ -587,7 +664,7 @@
                 const title = document.getElementById('title').value;
                 const description = document.getElementById('description').value;
                 
-                if (!currentFile) return alert('Por favor selecciona una imagen');
+                if (!currentFile) { avisoConcurso('Primero seleccioná una imagen para tu obra.', 'error'); return; }
 
                 const btn = document.getElementById('submit-btn');
                 const originalText = btn.innerHTML;
@@ -649,7 +726,7 @@
 
                 } catch (err) {
                     console.error(err);
-                    alert(err.message);
+                    avisoConcurso(err.message || 'No se pudo publicar la obra. Intentá de nuevo.', 'error');
                     btn.disabled = false;
                     btn.innerHTML = originalText;
                 }

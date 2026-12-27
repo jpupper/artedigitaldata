@@ -154,3 +154,51 @@
     .cc-edicion-der { text-align: left; }
 }
 
+/* ── Borrar la propia obra (doble click para confirmar, sin diálogos nativos) ── */
+.cc-borrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0 .85rem;
+    border-radius: var(--ui-r-md);
+    border: 1px solid var(--ui-line);
+    background: color-mix(in srgb, var(--ui-bg) 60%, transparent);
+    color: var(--ui-text-mute);
+    font-size: .65rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color var(--ui-t-fast) var(--ui-ease), border-color var(--ui-t-fast) var(--ui-ease),
+                background var(--ui-t-fast) var(--ui-ease);
+}
+.cc-borrar:hover {
+    color: var(--ui-c-red);
+    border-color: color-mix(in srgb, var(--ui-c-red) 55%, transparent);
+    background: color-mix(in srgb, var(--ui-c-red) 10%, transparent);
+}
+.cc-borrar.is-armed {
+    color: var(--ui-c-red);
+    border-color: color-mix(in srgb, var(--ui-c-red) 70%, transparent);
+    background: color-mix(in srgb, var(--ui-c-red) 16%, transparent);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--ui-c-red) 25%, transparent);
+}
+.cc-borrar:disabled { opacity: .6; cursor: wait; }
+
+/* Línea de estado del concurso (avisos de borrado / errores de subida) */
+.cc-status {
+    margin-top: .55rem;
+    min-height: 1.1rem;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.cc-status:empty { display: none; }
+.cc-status-ok { color: var(--ui-c-lime); }
+.cc-status-warn { color: var(--ui-c-gold); }
+.cc-status-error { color: var(--ui-c-red); }
+
+
