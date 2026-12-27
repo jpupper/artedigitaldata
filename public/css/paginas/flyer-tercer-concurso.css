@@ -1,0 +1,138 @@
+/* Flyer del Tercer concurso de logos — tipografía sobre el fondo del shader.
+   Sin fondo propio: el canvas del JP Shader Editor (z-index:-1) es el fondo.
+   Mismo lenguaje que el resto del sitio: cuadrado, hairline, UN acento. */
+
+.ftc-body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding: 7vh 7vw;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #eef1f6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ftc-stage {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.ftc-kicker {
+  margin: 0 0 26px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #c3cad6;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+/* `main h1` de fondo-ui.css fija 30px !important (regla general de secciones):
+   el flyer necesita su propia escala, así que se le gana por especificidad. */
+body.ftc-body main .ftc-titulo {
+  margin: 0;
+  font-size: clamp(46px, 8.9vw, 172px) !important;
+  font-weight: 900 !important;
+  line-height: 0.86 !important;
+  letter-spacing: -0.035em !important;
+  text-transform: uppercase;
+  color: #ffffff !important;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.55) !important;
+}
+.ftc-titulo span { display: block; }
+.ftc-titulo em { font-style: normal; color: var(--fk-accent, #22d3ee); }
+
+.ftc-marca {
+  margin: 26px 0 0;
+  font-size: clamp(18px, 2.4vw, 40px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #eef1f6;
+}
+.ftc-marca::after {
+  content: '';
+  display: block;
+  width: 86px;
+  height: 2px;
+  margin-top: 18px;
+  background: var(--fk-accent, #22d3ee);
+}
+
+.ftc-fechas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 30px 0 32px;
+}
+.ftc-fechas span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(9, 10, 15, 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #dfe5ef;
+}
+.ftc-punto {
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: var(--fk-accent, #22d3ee);
+}
+
+.ftc-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border: 1px solid color-mix(in srgb, var(--fk-accent, #22d3ee) 45%, transparent);
+  background: color-mix(in srgb, var(--fk-accent, #22d3ee) 14%, rgba(9, 10, 15, 0.55));
+  color: #d9fbff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.ftc-cta:hover {
+  background: color-mix(in srgb, var(--fk-accent, #22d3ee) 24%, rgba(9, 10, 15, 0.55));
+  border-color: color-mix(in srgb, var(--fk-accent, #22d3ee) 75%, transparent);
+}
+
+/* entrada: cada bloque sube y aparece (no depende de p5) */
+.ftc-fade {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: ftc-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes ftc-up {
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ftc-fade { animation: none; opacity: 1; transform: none; }
+}
+
+@media (max-width: 640px) {
+  .ftc-body { align-items: flex-start; padding: 9vh 6vw; }
+  .ftc-titulo { font-size: 15vw; }
+  .ftc-fechas span { font-size: 10px; }
+}
+
+/* formatos verticales (4:5, 9:16): la composición arranca arriba, no centrada */
+@media (max-aspect-ratio: 1/1) {
+  .ftc-body { align-items: flex-start; padding-top: 11vh; }
+  body.ftc-body main .ftc-titulo { font-size: clamp(46px, 12vw, 130px) !important; }
+}

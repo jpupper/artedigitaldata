@@ -226,7 +226,7 @@
         let currentMonth = `${ahoraPagina.getFullYear()}-${String(ahoraPagina.getMonth() + 1).padStart(2, '0')}`;
         let currentMonthDisplay = `${monthNames[ahoraPagina.getMonth()]} ${ahoraPagina.getFullYear()}`;
 
-        // EDICIÓN vigente: fechas reales (19 nov → 27 dic 2026) definidas en
+        // EDICIÓN vigente: fechas reales (27 dic 2026 → 27 ene 2027) definidas en
         // src/config/concurso.ts y expuestas por GET /posts/contest/config.
         let EDICION = null;
         let cuentaTimer = null;
@@ -619,7 +619,7 @@
                     const uploadData = await uploadRes.json();
 
                     // 2. Crear Post del Concurso (la edición la valida el servidor:
-                    //    fuera de la ventana 19 nov → 27 dic devuelve 403)
+                    //    fuera de la ventana 27 dic → 27 ene devuelve 403)
                     const edicionActual = EDICION && EDICION.edicion ? EDICION.edicion : currentMonth;
                     const postRes = await apiRequest('/posts', {
                         method: 'POST',

@@ -25,9 +25,9 @@ export interface ConcursoEdicion {
   fechasLabel: string;
 }
 
-// 19/11/2026 00:00 y 27/12/2026 23:59:59 en hora de Argentina (UTC-3).
+// 27/12/2026 00:00 y 27/01/2027 23:59:59 en hora de Argentina (UTC-3).
 export const CONCURSO_ACTUAL: ConcursoEdicion = {
-  edicion: '2026-11',
+  edicion: '2026-12',
   tema: 'Logo',
   titulo: 'Concurso Mensual del Logo',
   consigna:
@@ -37,10 +37,10 @@ export const CONCURSO_ACTUAL: ConcursoEdicion = {
   premio:
     'Tu logo como logo oficial de Arte Digital Data durante el mes siguiente + insignia ' +
     'exclusiva en el perfil + la obra destacada en la home.',
-  desde: '2026-11-19T03:00:00.000Z',
-  hasta: '2026-12-28T02:59:59.999Z',
+  desde: '2026-12-27T03:00:00.000Z',
+  hasta: '2027-01-28T02:59:59.999Z',
   zona: 'hora de Argentina (UTC-3)',
-  fechasLabel: '19 de noviembre al 27 de diciembre de 2026',
+  fechasLabel: '27 de diciembre de 2026 al 27 de enero de 2027',
 };
 
 export function estadoConcurso(now: Date = new Date()) {
