@@ -24,3 +24,133 @@
     max-width: 100%;
     display: block;
 }
+
+/* ── Panel de la EDICIÓN vigente (fechas reales del concurso) ─────────────
+   Todo con tokens de fsc-ui.css: no depende de que Tailwind tenga la clase. */
+.cc-edicion {
+    margin: 2rem auto 0;
+    max-width: 54rem;
+    text-align: left;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--ui-r-lg);
+    border: 1px solid color-mix(in srgb, var(--ui-c-gold) 32%, transparent);
+    background: color-mix(in srgb, var(--ui-bg) 78%, transparent);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 40px color-mix(in srgb, var(--ui-c-gold) 8%, transparent);
+}
+.cc-edicion-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .9rem;
+}
+.cc-edicion-izq {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+}
+.cc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .4rem .8rem;
+    border-radius: var(--ui-r-pill);
+    font-size: .68rem;
+    font-weight: 900;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    border: 1px solid var(--ui-line);
+    color: var(--ui-text-dim);
+    white-space: nowrap;
+}
+.cc-pill-abierto {
+    color: var(--ui-c-lime);
+    border-color: color-mix(in srgb, var(--ui-c-lime) 55%, transparent);
+    background: color-mix(in srgb, var(--ui-c-lime) 12%, transparent);
+}
+.cc-pill-cerrado,
+.cc-pill-proximo {
+    color: var(--ui-c-gold);
+    border-color: color-mix(in srgb, var(--ui-c-gold) 55%, transparent);
+    background: color-mix(in srgb, var(--ui-c-gold) 10%, transparent);
+}
+.cc-pill .cc-dot {
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+}
+.cc-tema-et {
+    font-size: .68rem;
+    font-weight: 900;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--ui-text-mute);
+}
+.cc-tema {
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ui-c-gold);
+}
+.cc-edicion-der {
+    text-align: right;
+    line-height: 1.35;
+}
+.cc-cuenta {
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: .02em;
+    color: var(--ui-text);
+    font-variant-numeric: tabular-nums;
+}
+.cc-cuenta small {
+    display: block;
+    font-size: .6rem;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ui-text-mute);
+    margin-top: .15rem;
+}
+.cc-fechas {
+    font-size: .74rem;
+    font-weight: 700;
+    color: var(--ui-text-dim);
+    margin-top: .35rem;
+}
+.cc-consigna {
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--ui-line);
+    font-size: .88rem;
+    line-height: 1.6;
+    color: var(--ui-text-dim);
+}
+.cc-consigna strong {
+    color: var(--ui-c-gold);
+}
+.cc-premio {
+    color: var(--ui-c-gold) !important;
+    font-weight: 800;
+}
+.cc-cerrado-aviso {
+    margin-top: 1rem;
+    padding: .9rem 1.1rem;
+    border-radius: var(--ui-r-md);
+    border: 1px solid color-mix(in srgb, var(--ui-c-gold) 40%, transparent);
+    background: color-mix(in srgb, var(--ui-c-gold) 8%, transparent);
+    color: var(--ui-c-gold);
+    font-size: .82rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+@media (max-width: 640px) {
+    .cc-edicion { padding: 1.25rem; }
+    .cc-edicion-der { text-align: left; }
+}
+

@@ -6,6 +6,7 @@ import Notification from '../models/Notification';
 import User from '../models/User';
 import { notifyUser } from '../../server';
 import { normalizeCocreadores } from '../utils/cocreadores';
+import { CONCURSO_ACTUAL, estadoConcurso } from '../config/concurso';
 
 const router = Router();
 
@@ -86,6 +87,23 @@ router.get('/:id/likes', async (req: Request, res: Response) => {
 router.post('/', authMiddleware, async (req: AuthRequest, res: Response) => {
   try {
     const { title, description, imageUrl, youtube_video, tags, isContest, contestMonth, visibility, fondoShader } = req.body;
+
+    // El concurso tiene ventana de fechas real (src/config/concurso.ts):
+    // fuera de rango no se aceptan obras, y la edición la manda el servidor
+    // (el front no puede inventarse un contestMonth).
+    if (isContest) {
+      const { abierto, estado, fechasLabel } = estadoConcurso();
+      if (!abierto) {
+        return res.status(403).json({
+          error:
+            estado === 'proximo'
+              ? `El concurso todavía no arrancó. Abre el ${fechasLabel}.`
+              : `El concurso cerró el ${fechasLabel}. ¡Gracias por participar!`,
+          estado,
+        });
+      }
+    }
+
     const post = await Post.create({
       author: req.user!.id,
       cocreadores: normalizeCocreadores(req.body.cocreadores, req.user!.id),
@@ -95,7 +113,7 @@ router.post('/', authMiddleware, async (req: AuthRequest, res: Response) => {
       youtube_video: youtube_video || '',
       tags: tags || [],
       isContest: isContest || false,
-      contestMonth: contestMonth || '',
+      contestMonth: isContest ? CONCURSO_ACTUAL.edicion : contestMonth || '',
       visibility: visibility || 'public',
       fondoShader: normalizarFondoShader(fondoShader),
     });
@@ -106,11 +124,19 @@ router.post('/', authMiddleware, async (req: AuthRequest, res: Response) => {
   }
 });
 
+// GET /contest/config — edición vigente del concurso (tema, fechas, estado).
+// Va ANTES de /:id para que nunca lo capture el router de posts por id.
+router.get('/contest/config', (_req: Request, res: Response) => {
+  return res.json(estadoConcurso());
+});
+
 // GET /contest/months — devuelve todos los meses con concursos
 router.get('/contest/months', async (_req: Request, res: Response) => {
   try {
     const months = await Post.distinct('contestMonth', { isContest: true, contestMonth: { $ne: '' } });
     const sorted = months.sort().reverse(); // más reciente primero
+    // La edición vigente aparece SIEMPRE, aunque todavía no tenga obras.
+    if (!sorted.includes(CONCURSO_ACTUAL.edicion)) sorted.unshift(CONCURSO_ACTUAL.edicion);
     return res.json(sorted);
   } catch (err: any) {
     return res.status(500).json({ error: err.message });

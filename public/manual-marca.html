@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Manual de marca oficial de Arte Digital Data: logotipo ADD con núcleo +, paleta derivada del shader sancarlopoliroso5, tipografía y aplicaciones.">
+  <title>Arte Digital Data — Manual de marca</title>
+  <style>
+    :root {
+      --ink: #07070A;
+      --graphite: #111117;
+      --paper: #F4F4F6;
+      --muted: #9A9AA8;
+      --accent: #FF004D;
+      --amber: #FF8000;
+      --cyan: #00E5E5;
+      --teal: #008080;
+      --error: #FF4D6D;
+      --line: #2A2A35;
+      --font: Inter, Arial, Helvetica, sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--ink); color: var(--paper); font: 15px/1.55 var(--font); }
+    ::selection { background: var(--accent); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    p, h1, h2, h3, h4 { margin: 0; }
+    svg { display: block; max-width: 100%; }
+    .svg-library { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+    .shell { width: min(1360px, calc(100% - 96px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); font-size: 12px; letter-spacing: -.015em; font-weight: 400; }
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+
+    /* Color de acento reutilizable para el + interior del logo (hereda a través de <use>) */
+    .logo-svg { --plus-color: var(--accent); }
+    .logo-svg.is-mono { --plus-color: currentColor; }
+
+    header { position: sticky; top: 0; z-index: 20; background: #07070Aed; backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .topbar { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .topbrand { display: flex; align-items: center; gap: 15px; font-weight: 700; white-space: nowrap; }
+    .topbrand svg { width: 82px; color: var(--paper); }
+    .topbrand span { font-size: 12px; line-height: 1.15; color: var(--muted); }
+    .navbar { display: flex; align-items: center; gap: 24px; overflow: auto; white-space: nowrap; scrollbar-width: none; }
+    .navbar a { color: var(--muted); font-size: 13px; }
+    .navbar a:hover { color: var(--paper); }
+    .status { color: var(--muted); white-space: nowrap; }
+    .status i { display: inline-block; width: 7px; height: 7px; background: var(--accent); margin-right: 8px; }
+
+    main { padding-bottom: 70px; }
+    .hero { padding: 58px 0 40px; }
+    .hero-heading { display: grid; grid-template-columns: 1.5fr 1fr; align-items: end; gap: 52px; padding-bottom: 32px; }
+    .eyebrow { color: var(--accent); font: 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 15px; }
+    h1 { font-size: clamp(45px, 6.1vw, 92px); letter-spacing: -.045em; line-height: .98; font-weight: 800; }
+    .hero-intro { color: var(--muted); font-size: clamp(15px, 1.45vw, 19px); max-width: 460px; padding-bottom: 2px; }
+
+    .hero-visual { display: grid; grid-template-columns: 2.7fr 1fr; border: 1px solid var(--line); }
+    .hero-logo { position: relative; overflow: hidden; min-height: 365px; color: var(--paper); background: #050508; display: grid; place-items: center; padding: 76px 48px 58px; }
+    .hero-logo canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .52; pointer-events: none; }
+    .hero-logo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(7,7,10,.35) 0%, rgba(7,7,10,.88) 100%); pointer-events: none; }
+    .hero-logo .lockup { position: relative; z-index: 2; width: min(86%, 560px); background: rgba(7, 7, 10, .74); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(14px); padding: 38px 42px 30px; }
+    .lockup svg { width: 100%; height: auto; }
+    .full-name { font-size: clamp(14px, 1.6vw, 22px); margin-top: 20px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; font-family: var(--mono); color: var(--muted); }
+    .hero-label { position: absolute; z-index: 2; left: 18px; top: 17px; color: var(--paper); font: 12px var(--mono); opacity: .82; }
+    .hero-bottom { position: absolute; z-index: 2; right: 18px; bottom: 16px; color: var(--muted); font: 12px var(--mono); }
+
+    .hero-side { display: flex; flex-direction: column; background: var(--graphite); border-left: 1px solid var(--line); }
+    .hero-side .small-lock { flex: 1; display: grid; place-items: center; min-height: 195px; background: var(--ink); border-bottom: 1px solid var(--line); padding: 32px; }
+    .hero-side .small-lock svg { width: min(85%, 112px); color: var(--paper); }
+    .hero-note { padding: 25px; }
+    .hero-note h3 { font-size: 20px; letter-spacing: -.04em; margin-bottom: 7px; }
+    .hero-note p { color: var(--muted); font-size: 14px; }
+    .download { display: inline-flex; gap: 10px; align-items: center; justify-content: center; border: 1px solid var(--accent); color: #fff; background: var(--accent); padding: 11px 16px; font-weight: 700; font-size: 13px; }
+    .download:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+    .secondary { background: transparent; border: 1px solid var(--line); color: var(--paper); padding: 11px 15px; font-size: 13px; font-weight: 600; }
+    .secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-note .download { margin-top: 20px; width: 100%; }
+
+    .section { margin-top: 72px; padding-top: 35px; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; gap: 35px; align-items: end; margin-bottom: 26px; }
+    h2 { font-size: clamp(30px, 4vw, 49px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+    .section-head p { max-width: 465px; color: var(--muted); }
+
+    .audit { display: grid; grid-template-columns: minmax(200px, .75fr) 2fr; border: 1px solid var(--line); }
+    .old-logo { padding: 24px; background: #050508; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; }
+    .old-logo img { display: block; width: min(100%, 190px); height: auto; }
+    .audit-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .audit-item { padding: 25px; border-left: 1px solid var(--line); }
+    .audit-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .audit-item h3 { font-size: 17px; font-weight: 700; margin: 0 0 9px; letter-spacing: -.025em; }
+    .audit-item p { color: var(--muted); font-size: 14px; }
+    .source-note { font-size: 12px; color: var(--muted); margin-top: 14px; }
+    .source-note a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+
+    .concepts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .concept { padding: 0; text-align: left; background: var(--graphite); color: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+    .concept[aria-pressed="true"] { border-color: var(--accent); }
+    .concept:hover { border-color: var(--muted); }
+    .concept[aria-pressed="true"]:hover { border-color: var(--accent); }
+    .concept-mark { height: 190px; display: grid; place-items: center; padding: 35px; border-bottom: 1px solid var(--line); background: var(--ink); }
+    .concept-mark svg { width: 100%; max-width: 230px; max-height: 82px; color: var(--paper); }
+    .concept-mark svg.square { width: 88px; }
+    .concept-body { padding: 19px; flex: 1; }
+    .concept-title { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; margin-bottom: 8px; }
+    .concept-title h3 { font-size: 20px; letter-spacing: -.035em; }
+    .concept-title span { color: var(--accent); font-size: 11px; font-family: var(--mono); }
+    .concept-body p { color: var(--muted); font-size: 13px; }
+
+    .compare { margin-top: 13px; border: 1px solid var(--line); }
+    .compare-top { padding: 17px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .test-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .test-controls button { padding: 7px 12px; border: 1px solid var(--line); background: var(--ink); color: var(--muted); font-size: 12px; }
+    .test-controls button[aria-pressed="true"] { border-color: var(--accent); color: var(--paper); background: rgba(255, 0, 77, .16); }
+    .plus-swatches { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--line); background: var(--ink); }
+    .plus-swatches span { font: 11px var(--mono); color: var(--muted); margin-right: 3px; }
+    .plus-dot { width: 16px; height: 16px; padding: 0 !important; border: 1px solid transparent !important; }
+    .plus-dot[aria-pressed="true"] { border-color: #fff !important; outline: 1px solid #fff; outline-offset: 1px; }
+
+    .test-stage { position: relative; height: 285px; display: grid; place-items: center; background: var(--ink); color: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+    .test-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+    .test-stage.shader canvas { display: block; }
+    .test-stage.light { background: var(--paper); color: var(--ink); }
+    .test-stage.crimson { background: var(--accent); color: var(--ink); }
+    .test-stage.crimson .logo-svg:not(.is-mono) { --plus-color: #FFFFFF; }
+    .test-stage.amber { background: var(--amber); color: var(--ink); }
+    .test-stage.amber .logo-svg:not(.is-mono) { --plus-color: #FFFFFF; }
+    .test-stage.shader .test-lock { background: rgba(7, 7, 10, .82); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(12px); padding: 28px 38px; }
+    .test-stage.wireframe { background-image: linear-gradient(90deg, rgba(255,0,77,.16) 1px, transparent 1px), linear-gradient(rgba(255,0,77,.16) 1px, transparent 1px); background-size: 16px 16px; }
+    .test-stage.wireframe .test-lock svg { --logo-fill: transparent; --plus-fill: transparent; --logo-stroke: currentColor; --plus-stroke: var(--plus-color); --logo-sw: 1.35; }
+
+    .test-lock { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; }
+    .test-lock svg { width: min(65vw, 330px); height: auto; max-height: 112px; }
+    .test-lock svg.is-square { width: 110px; }
+    .test-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 14px 20px; flex-wrap: wrap; }
+    .test-footer .buttons { flex-shrink: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .shader-origin { display: grid; grid-template-columns: 1fr 1.6fr; border: 1px solid var(--line); margin-bottom: 12px; background: var(--graphite); }
+    .shader-origin-canvas { position: relative; min-height: 185px; background: #040406; overflow: hidden; }
+    .shader-origin-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .shader-origin-badge { position: absolute; left: 14px; top: 14px; background: rgba(7,7,10,.82); border: 1px solid rgba(255,255,255,.15); padding: 5px 9px; font: 11px var(--mono); color: var(--paper); }
+    .shader-origin-info { padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; border-left: 1px solid var(--line); }
+    .shader-origin-info h3 { font-size: 19px; letter-spacing: -.03em; margin-bottom: 6px; }
+    .shader-origin-info p { color: var(--muted); font-size: 13.5px; }
+    .glsl-code { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; padding: 12px 14px; background: var(--ink); border: 1px solid var(--line); font: 12px/1.6 var(--mono); }
+    .glsl-code span { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .glsl-code i { display: inline-block; width: 10px; height: 10px; flex: 0 0 auto; }
+
+    .palette-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+    .swatch { text-align: left; min-width: 0; border: 1px solid #ffffff17; display: flex; flex-direction: column; justify-content: space-between; min-height: 195px; padding: 17px; background: var(--swatch); color: var(--fg); }
+    .swatch:hover { box-shadow: inset 0 0 0 2px currentColor; }
+    .swatch.span-4 { grid-column: span 4; }
+    .swatch.span-3 { grid-column: span 3; }
+    .swatch .swatch-name { font-size: clamp(16px, 1.9vw, 22px); font-weight: 700; letter-spacing: -.04em; margin-bottom: 3px; }
+    .swatch .swatch-role { font-size: 12px; opacity: .88; }
+    .swatch-code { display: flex; justify-content: space-between; align-items: end; gap: 10px; margin-top: 26px; flex-wrap: wrap; font: 13px var(--mono); }
+    .swatch-code small { font: 11px var(--font); opacity: .82; }
+
+    .palette-small { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; margin-top: 3px; }
+    .palette-small .swatch { min-height: 140px; }
+    .palette-small .swatch-name { font-size: 17px; }
+
+    .roles { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; margin-top: 30px; align-items: start; }
+    .roles h3, .type-layout h3 { font-size: 19px; letter-spacing: -.03em; margin-bottom: 10px; }
+    .role-colors { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .role { background: var(--graphite); border: 0; display: flex; align-items: center; text-align: left; gap: 12px; color: var(--paper); padding: 12px; min-width: 0; }
+    .role:hover { background: #1d1d27; }
+    .role i { display: inline-block; width: 13px; height: 13px; background: var(--swatch); flex: 0 0 auto; }
+    .role span { font-size: 13px; }
+    .role code { display: block; color: var(--muted); font: 11px var(--mono); }
+
+    .usage-bar { display: flex; height: 13px; border: 1px solid var(--line); margin: 18px 0 12px; }
+    .usage-bar span:nth-child(1) { background: var(--ink); flex: 66; }
+    .usage-bar span:nth-child(2) { background: var(--paper); flex: 18; }
+    .usage-bar span:nth-child(3) { background: var(--accent); flex: 9; }
+    .usage-bar span:nth-child(4) { background: var(--amber); flex: 4; }
+    .usage-bar span:nth-child(5) { background: var(--cyan); flex: 3; }
+    .usage-labels { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; flex-wrap: wrap; color: var(--muted); }
+    .usage-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .contrast-list { list-style: none; padding: 0; margin: 15px 0; font-size: 13px; color: var(--muted); }
+    .contrast-list li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+    .contrast-list strong { color: var(--paper); font-family: var(--mono); font-weight: 400; white-space: nowrap; }
+
+    .guides { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; }
+    .guide { padding: 25px; border: 1px solid var(--line); background: var(--graphite); min-width: 0; }
+    .guide h3 { font-size: 20px; letter-spacing: -.04em; margin-bottom: 8px; }
+    .guide p { color: var(--muted); font-size: 13px; }
+    .construction { min-height: 230px; display: grid; place-items: center; margin: 17px 0; background-image: linear-gradient(90deg,#9a9aa81c 1px,transparent 1px),linear-gradient(#9a9aa81c 1px,transparent 1px); background-size: 16px 16px; background-color: var(--ink); padding: 20px; }
+    .clearspace { width: min(100%, 390px); color: var(--paper); }
+    .clearspace svg { width: 100%; }
+    .size-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px; min-height: 147px; padding: 24px 0; }
+    .size-sample { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .size-sample svg { color: var(--paper); }
+    .size-sample span { font: 11px var(--mono); color: var(--muted); }
+    .guide-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+    .type-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; }
+    .type-card { padding: 27px; border: 1px solid var(--line); background: var(--graphite); min-width: 0; overflow: hidden; }
+    .type-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .type-demo { font-size: clamp(40px, 6vw, 82px); font-weight: 800; line-height: 1.03; letter-spacing: -.045em; padding: 48px 0 30px; }
+    .mono-demo { font: clamp(23px, 3.4vw, 44px)/1.28 var(--mono); color: var(--accent); letter-spacing: -.065em; margin: 40px 0 30px; overflow-wrap: anywhere; }
+    .type-card p { font-size: 14px; color: var(--muted); }
+
+    .applications { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; }
+    .website { background: var(--graphite); border: 1px solid var(--line); min-width: 0; }
+    .mock-nav { display: flex; align-items: center; gap: 18px; justify-content: space-between; padding: 15px; border-bottom: 1px solid #ffffff1a; background: var(--ink); }
+    .mock-logo { width: 72px; color: var(--paper); flex-shrink: 0; }
+    .mock-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--muted); font-size: 11px; }
+    .mock-register { color: #fff; background: var(--accent); padding: 6px 10px; font-weight: 700; font-size: 11px; }
+    .mock-body { padding: 19px; }
+    .mock-title { font-size: 23px; font-weight: 700; letter-spacing: -.05em; margin-bottom: 14px; }
+    .mock-filters { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .mock-filter { border: 1px solid #ffffff24; padding: 5px 8px; font-size: 10px; color: var(--paper); }
+    .mock-filter i { width: 6px; height: 6px; background: var(--dot); display: inline-block; margin-right: 5px; }
+    .mock-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mock-card { border: 1px solid #ffffff14; background: var(--ink); }
+    .art-sample { background: #040406; width: 100%; aspect-ratio: 16/9; display: block; }
+    .mock-card-text { padding: 10px; }
+    .mock-card-text strong { font-size: 13px; display: block; margin-bottom: 4px; }
+    .mock-card-text span { color: var(--muted); font-size: 11px; }
+
+    .social { min-width: 0; background: var(--accent); color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; padding: 26px; position: relative; overflow: hidden; min-height: 310px; }
+    .social .poster-top { display: flex; align-items: flex-start; justify-content: space-between; z-index: 1; }
+    .social .poster-top svg { width: 98px; color: var(--ink); --plus-color: #FFFFFF; }
+    .social .poster-pattern { position: absolute; width: 78%; height: auto; right: -18%; top: -10%; color: #07070A1a; --plus-color: #ffffff26; transform: rotate(-10deg); }
+    .social h3 { position: relative; font-size: clamp(30px, 4vw, 54px); font-weight: 800; line-height: 1.03; letter-spacing: -.045em; max-width: 400px; margin: 35px 0 18px; }
+    .social .poster-bottom { position: relative; font-size: 13px; font-weight: 700; display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+    .app-note { padding: 13px 0; color: var(--muted); font-size: 13px; }
+    .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 17px; }
+    .rule { padding: 19px; border: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .rule strong { color: var(--paper); display: block; margin-bottom: 6px; font-size: 15px; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); }
+    footer .shell { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .toast { position: fixed; right: 22px; bottom: 22px; max-width: calc(100% - 44px); background: var(--accent); color: #fff; padding: 12px 18px; font-size: 13px; font-weight: 700; z-index: 100; box-shadow: 0 12px 30px #0007; }
+    .toast[hidden] { display: none; }
+
+    @media (max-width: 1020px) {
+      .shell { width: calc(100% - 48px); }
+      .status { display: none; }
+      .navbar { gap: 18px; }
+      .hero-logo { min-height: 310px; padding: 54px 28px; }
+      .hero-logo .lockup { padding: 28px 26px 22px; }
+      .hero-note { padding: 18px; }
+      .concept-mark { height: 145px; padding: 26px; }
+      .section { margin-top: 56px; }
+      .guides, .roles { gap: 12px; }
+      .shader-origin { grid-template-columns: 1fr; }
+      .shader-origin-info { border-left: 0; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 720px) {
+      .shell { width: calc(100% - 32px); }
+      .topbar { min-height: 0; padding: 13px 0 10px; flex-direction: column; align-items: flex-start; gap: 12px; }
+      .topbrand svg { width: 68px; }
+      .navbar { width: 100%; gap: 20px; padding-bottom: 3px; }
+      html { scroll-padding-top: 104px; }
+      .hero { padding-top: 32px; }
+      .hero-heading { grid-template-columns: 1fr; gap: 16px; padding-bottom: 22px; }
+      .hero-visual { grid-template-columns: 1fr; }
+      .hero-logo { min-height: 235px; padding: 52px 18px 40px; }
+      .hero-logo .lockup { width: 95%; padding: 22px 20px 18px; }
+      .hero-side { display: grid; grid-template-columns: 104px 1fr; border-left: 0; border-top: 1px solid var(--line); }
+      .hero-side .small-lock { min-height: 0; border-bottom: 0; border-right: 1px solid var(--line); padding: 16px; }
+      .hero-note p { font-size: 13px; }
+      .hero-note .download { width: auto; margin-top: 12px; }
+      .section { margin-top: 42px; padding-top: 23px; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 11px; margin-bottom: 18px; }
+      .audit { grid-template-columns: 1fr; }
+      .old-logo { border-bottom: 1px solid var(--line); }
+      .old-logo img { max-width: 150px; }
+      .audit-item { padding: 16px; }
+      .audit-item:nth-child(odd) { border-left: 0; }
+      .concepts { grid-template-columns: 1fr; }
+      .concept { display: grid; grid-template-columns: 132px 1fr; }
+      .concept-mark { height: auto; min-height: 124px; padding: 15px; border-bottom: 0; border-right: 1px solid var(--line); }
+      .concept-mark svg.square { width: 64px; }
+      .concept-body { padding: 15px; }
+      .concept-title { flex-wrap: wrap; gap: 3px 8px; }
+      .concept-title h3 { font-size: 18px; }
+      .compare-top, .test-footer { align-items: flex-start; flex-direction: column; padding: 14px; gap: 12px; }
+      .test-stage { height: 235px; }
+      .palette-layout { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .swatch.span-4, .swatch.span-3 { grid-column: span 1; }
+      .swatch.primary-bg { grid-column: span 2; min-height: 140px; }
+      .swatch { min-height: 160px; padding: 13px; }
+      .palette-small { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .palette-small .swatch { min-height: 120px; }
+      .glsl-code { grid-template-columns: 1fr; }
+      .roles, .guides, .type-layout, .applications, .rules { grid-template-columns: 1fr; }
+      .guide, .type-card { padding: 18px; }
+      .construction { min-height: 180px; }
+      .size-row { gap: 13px; }
+      .type-demo { padding: 30px 0 20px; }
+      .mock-nav { padding: 12px; gap: 10px; }
+      .mock-links { gap: 7px; }
+      .social { min-height: 300px; padding: 22px; }
+    }
+    @media (max-width: 500px) {
+      .audit-list { grid-template-columns: 1fr; }
+      .audit-item { border-left: 0; border-bottom: 1px solid var(--line); }
+      .audit-item:last-child { border-bottom: 0; }
+    }
+    @media (max-width: 360px) {
+      .shell { width: calc(100% - 24px); }
+      .audit-list, .role-colors { grid-template-columns: 1fr; }
+      .audit-item { border-left: 0; border-bottom: 1px solid var(--line); }
+      .audit-item:last-child { border-bottom: 0; }
+      .mock-register { display: none; }
+      .mock-card-text strong { font-size: 11px; }
+    }
+    @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      :root { color-scheme: light; }
+      html { scroll-padding-top: 0; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      header { position: static; }
+      .navbar, .download, .secondary, .test-controls, .toast { display: none; }
+      .shell { width: 100%; }
+      .section { break-before: auto; margin-top: 30px; }
+      .hero-visual, .audit, .concepts, .compare, .shader-origin, .palette-layout, .guides, .type-layout, .applications { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Geometrías vectoriales oficiales de Arte Digital Data (ADD con + dentro de la A).
+       Trazados geométricos puros sin fuentes, raster, filtros ni scripts externos. -->
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <!-- Logotipo principal horizontal: ADD con núcleo + dentro de la A (216 x 64) -->
+      <symbol id="mark-add" viewBox="0 0 216 64">
+        <path class="letter-part" fill="var(--logo-fill, currentColor)" stroke="var(--logo-stroke, none)" stroke-width="var(--logo-sw, 0)" vector-effect="non-scaling-stroke" d="M0 64L22 0H50L72 64H58L41 14H31L14 64Z"/>
+        <path class="plus-core" fill="var(--plus-fill, var(--plus-color, currentColor))" stroke="var(--plus-stroke, none)" stroke-width="var(--logo-sw, 0)" vector-effect="non-scaling-stroke" d="M32 35H40V42H47V50H40V57H32V50H25V42H32Z"/>
+        <path class="letter-part" fill="var(--logo-fill, currentColor)" stroke="var(--logo-stroke, none)" stroke-width="var(--logo-sw, 0)" vector-effect="non-scaling-stroke" fill-rule="evenodd" d="M84 0H112A32 32 0 0 1 112 64H84ZM97 13V51H112A19 19 0 0 0 112 13Z"/>
+        <path class="letter-part" fill="var(--logo-fill, currentColor)" stroke="var(--logo-stroke, none)" stroke-width="var(--logo-sw, 0)" vector-effect="non-scaling-stroke" fill-rule="evenodd" d="M156 0H184A32 32 0 0 1 184 64H156ZM169 13V51H184A19 19 0 0 0 184 13Z"/>
+      </symbol>
+      <!-- Monograma compacto: A con núcleo + (72 x 64) -->
+      <symbol id="mark-a-plus" viewBox="0 0 72 64">
+        <path class="letter-part" fill="var(--logo-fill, currentColor)" stroke="var(--logo-stroke, none)" stroke-width="var(--logo-sw, 0)" vector-effect="non-scaling-stroke" d="M0 64L22 0H50L72 64H58L41 14H31L14 64Z"/>
+        <path class="plus-core" fill="var(--plus-fill, var(--plus-color, currentColor))" stroke="var(--plus-stroke, none)" stroke-width="var(--logo-sw, 0)" vector-effect="non-scaling-stroke" d="M32 35H40V42H47V50H40V57H32V50H25V42H32Z"/>
+      </symbol>
+      <!-- Monograma encuadrado 1:1 para avatar / favicon / icono de app (80 x 80) -->
+      <symbol id="mark-avatar" viewBox="0 0 80 80">
+        <g transform="translate(4, 8)">
+          <path class="letter-part" fill="var(--logo-fill, currentColor)" stroke="var(--logo-stroke, none)" stroke-width="var(--logo-sw, 0)" vector-effect="non-scaling-stroke" d="M0 64L22 0H50L72 64H58L41 14H31L14 64Z"/>
+          <path class="plus-core" fill="var(--plus-fill, var(--plus-color, currentColor))" stroke="var(--plus-stroke, none)" stroke-width="var(--logo-sw, 0)" vector-effect="non-scaling-stroke" d="M32 35H40V42H47V50H40V57H32V50H25V42H32Z"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="shell topbar">
+      <a class="topbrand" href="#inicio" aria-label="Arte Digital Data — Inicio del manual">
+        <svg class="logo-svg" viewBox="0 0 216 64" aria-hidden="true"><use href="#mark-add"/></svg>
+        <span>Arte Digital<br>Data</span>
+      </a>
+      <nav class="navbar" aria-label="Secciones del manual">
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#logotipo">Logotipo</a>
+        <a href="#paleta">Paleta</a>
+        <a href="#normas">Normas</a>
+        <a href="#aplicaciones">Aplicaciones</a>
+      </nav>
+      <div class="status mono"><i></i>Manual oficial · Revisión 02</div>
+    </div>
+  </header>
+
+  <main class="shell" id="inicio">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-heading">
+        <div>
+          <div class="eyebrow">Arte Digital Data / Manual de marca</div>
+          <h1 id="title">Crecer es<br>sumar.</h1>
+        </div>
+        <p class="hero-intro">Una identidad para la comunidad de artistas digitales nacida de su propio lenguaje visual: la suma (+) vive adentro de la A, y el color surge directamente del shader oficial del sitio.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-logo">
+          <canvas id="hero-shader" aria-hidden="true"></canvas>
+          <span class="hero-label">LOGOTIPO OFICIAL / ADD CON NÚCLEO +</span>
+          <div class="lockup">
+            <svg class="logo-svg" viewBox="0 0 216 64" role="img" aria-label="Logotipo oficial ADD: letras geométricas con signo + integrado dentro de la A"><use href="#mark-add"/></svg>
+            <div class="full-name">Arte Digital Data</div>
+          </div>
+          <span class="hero-bottom">SVG puro · 4 trazados · 1 o 2 tintas</span>
+        </div>
+        <div class="hero-side">
+          <div class="small-lock">
+            <svg class="logo-svg" viewBox="0 0 72 64" role="img" aria-label="Monograma compacto A con signo + en su interior"><use href="#mark-a-plus"/></svg>
+          </div>
+          <div class="hero-note">
+            <h3>La suma en el corazón.</h3>
+            <p>La letra A reemplaza su travesaño por un signo + simétrico 1:1. Una sola marca inseparable que condensa ADD y la idea de sumar en comunidad.</p>
+            <button class="download" type="button" data-download="add-firma">Descargar SVG oficial <span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diagnostico">
+      <div class="section-head">
+        <h2>Del shader y el manifiesto a la marca.</h2>
+        <p>La identidad unifica lo que el sitio ya expresa en su manifiesto y en su fondo generativo oficial, ganando legibilidad, pregnancia y reproducción vectorial exacta.</p>
+      </div>
+      <div class="audit">
+        <div class="old-logo">
+          <img src="img/artedigital.png" alt="Logo anterior: círculo con texto Arte Digital Data, píxeles y colores neón">
+          <span class="mono muted">LOGO ANTERIOR</span>
+        </div>
+        <div class="audit-list">
+          <div class="audit-item"><h3>ADD significa sumar.</h3><p>El logotipo integra el operador + directamente dentro de la arquitectura de la A. Evita caer en una cruz genérica aislada y convierte a A[+] en un símbolo propio e irrepetible.</p></div>
+          <div class="audit-item"><h3>Vectorización limpia a cualquier escala.</h3><p>La imagen circular anterior perdía sus detalles ASCII en avatares y encabezados. El nuevo isotipo se construye con solo 4 trazados geométricos exactos que funcionan desde 16 px hasta proyección en vivo.</p></div>
+          <div class="audit-item"><h3>Paleta nacida del shader oficial.</h3><p>En lugar de colores genéricos de interfaz, la marca toma sus pigmentos reales de <code>sancarlopoliroso5</code>: carmesí eléctrico, ámbar luminoso y cian/teal profundo sobre negro absoluto.</p></div>
+          <div class="audit-item"><h3>Arquitectura recta sobre vidrio oscuro.</h3><p>La UI actual usa contenedores de vidrio sin bordes redondeados sobre arte generativo en movimiento. La marca acompaña ese sistema con geometría nítida y contraste limpio.</p></div>
+        </div>
+      </div>
+      <p class="source-note">Referencia cromática oficial: shader <a href="https://fullscreencode.com/jpshadereditor/shader.html?shader=sancarlopoliroso5" target="_blank" rel="noopener">sancarlopoliroso5</a> en JP Shader Editor, junto a la arquitectura visual de <code>fsc-ui.css</code> y <code>fondo-ui.css</code>.</p>
+    </section>
+
+    <section class="section" id="logotipo">
+      <div class="section-head">
+        <h2>Sistema de logotipo.</h2>
+        <p>Tres versiones oficiales derivadas de la misma geometría vectorial. Elegí una versión, probala sobre distintos fondos y exportá el SVG limpio listo para web, print o plotter.</p>
+      </div>
+      <div class="concepts" role="group" aria-label="Versiones oficiales del logotipo">
+        <button class="concept" data-variant="full" type="button" aria-pressed="true">
+          <div class="concept-mark">
+            <svg class="logo-svg" viewBox="0 0 216 64" aria-hidden="true"><use href="#mark-add"/></svg>
+          </div>
+          <div class="concept-body">
+            <div class="concept-title"><h3>Principal 2 tintas</h3><span>Oficial</span></div>
+            <p>ADD en blanco o negro con el núcleo + en Carmesí Poliroso (#FF004D). Firma principal para web, redes, encabezados y presentaciones.</p>
+          </div>
+        </button>
+        <button class="concept" data-variant="compact" type="button" aria-pressed="false">
+          <div class="concept-mark">
+            <svg class="logo-svg square" viewBox="0 0 72 64" aria-hidden="true"><use href="#mark-a-plus"/></svg>
+          </div>
+          <div class="concept-body">
+            <div class="concept-title"><h3>Monograma A[+]</h3><span>Compacto</span></div>
+            <p>La A con el + en su interior como isotipo autónomo para favicon, avatares cuadrados, stickers, marcas de agua y espacios reducidos.</p>
+          </div>
+        </button>
+        <button class="concept" data-variant="mono" type="button" aria-pressed="false">
+          <div class="concept-mark">
+            <svg class="logo-svg is-mono" viewBox="0 0 216 64" aria-hidden="true"><use href="#mark-add"/></svg>
+          </div>
+          <div class="concept-body">
+            <div class="concept-title"><h3>Monocromático</h3><span>1 tinta</span></div>
+            <p>Misma matriz vectorial resuelta en una sola tinta plana (blanco, negro o color institucional) para serigrafía, sellos, grabado o corte láser.</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="compare">
+        <div class="compare-top">
+          <div><span class="mono muted">BANCO DE PRUEBAS EN VIVO</span><h3 id="variant-title">Principal 2 tintas</h3></div>
+          <div class="test-controls" role="group" aria-label="Controles de prueba">
+            <button type="button" data-bg="dark" aria-pressed="true">Negro</button>
+            <button type="button" data-bg="light" aria-pressed="false">Blanco</button>
+            <button type="button" data-bg="crimson" aria-pressed="false">Carmesí</button>
+            <button type="button" data-bg="amber" aria-pressed="false">Ámbar</button>
+            <button type="button" data-bg="shader" aria-pressed="false">Shader vivo</button>
+            <div class="plus-swatches" id="plus-swatches" aria-label="Color del núcleo +">
+              <span>+</span>
+              <button type="button" class="plus-dot" data-plus="#FF004D" aria-pressed="true" style="background:#FF004D" title="Carmesí #FF004D (Oficial)"></button>
+              <button type="button" class="plus-dot" data-plus="#FF8000" aria-pressed="false" style="background:#FF8000" title="Ámbar #FF8000"></button>
+              <button type="button" class="plus-dot" data-plus="#00E5E5" aria-pressed="false" style="background:#00E5E5" title="Cian #00E5E5"></button>
+            </div>
+            <button type="button" id="toggle-wire" aria-pressed="false">Vector / Grilla</button>
+          </div>
+        </div>
+        <div class="test-stage dark" id="test-stage">
+          <canvas id="stage-shader" aria-hidden="true"></canvas>
+          <div class="test-lock">
+            <svg class="logo-svg" id="test-mark" viewBox="0 0 216 64" role="img" aria-label="Vista previa de Principal 2 tintas"><use href="#mark-add"/></svg>
+            <span class="mono" style="letter-spacing:.18em;opacity:.8">ARTE DIGITAL DATA</span>
+          </div>
+        </div>
+        <div class="test-footer">
+          <span class="muted mono" id="variant-description">SVG 2 tintas · 4 trazados · viewBox 0 0 216 64</span>
+          <div class="buttons">
+            <button class="secondary" id="copy-svg" type="button">Copiar SVG</button>
+            <button class="download" id="download-current" type="button">Descargar SVG ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paleta">
+      <div class="section-head">
+        <h2>Paleta oficial · sancarlopoliroso5.</h2>
+        <p>Los colores no son arbitrarios: salen directamente de los vectores RGB definidos en el shader oficial del sitio. Tocá cualquier muestra para copiar su HEX.</p>
+      </div>
+
+      <div class="shader-origin">
+        <div class="shader-origin-canvas">
+          <canvas id="palette-shader" aria-hidden="true"></canvas>
+          <span class="shader-origin-badge">shader: sancarlopoliroso5</span>
+        </div>
+        <div class="shader-origin-info">
+          <div>
+            <h3>ADN cromático directo del GLSL</h3>
+            <p>En <code>dibujarPunto()</code>, el shader mezcla tres pigmentos luminosos sobre negro absoluto: carmesí eléctrico como tono dominante, ámbar cálido en los cruces energéticos y cian/teal profundo como contrapunto frío.</p>
+          </div>
+          <div class="glsl-code">
+            <span><i style="background:#FF004D"></i>c2 = vec3(1.0, 0.0, 0.3) → #FF004D</span>
+            <span><i style="background:#FF8000"></i>mix(..., vec3(1.0, 0.5, 0.0)) → #FF8000</span>
+            <span><i style="background:#00E5E5"></i>c1 = vec3(0.0, 1.0, 1.0) → #00E5E5</span>
+            <span><i style="background:#008080"></i>mix(..., vec3(0.0, 0.5, 0.5)) → #008080</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-layout">
+        <button class="swatch primary-bg span-4" style="--swatch:#07070A;--fg:#F4F4F6" data-color="#07070A" type="button">
+          <div><div class="swatch-name">Negro abismo</div><div class="swatch-role">Fondo base / logo positivo · vec3(0.0)</div></div><div class="swatch-code">#07070A <small>Copiar ↗</small></div>
+        </button>
+        <button class="swatch span-4" style="--swatch:#F4F4F6;--fg:#07070A" data-color="#F4F4F6" type="button">
+          <div><div class="swatch-name">Blanco señal</div><div class="swatch-role">Tipografía / logo negativo</div></div><div class="swatch-code">#F4F4F6 <small>Copiar ↗</small></div>
+        </button>
+        <button class="swatch span-4" style="--swatch:#FF004D;--fg:#FFFFFF" data-color="#FF004D" type="button">
+          <div><div class="swatch-name">Carmesí poliroso</div><div class="swatch-role">Firma principal / núcleo + · vec3(1, 0, .3)</div></div><div class="swatch-code">#FF004D <small>Copiar ↗</small></div>
+        </button>
+      </div>
+
+      <div class="palette-small">
+        <button class="swatch" style="--swatch:#FF8000;--fg:#07070A" data-color="#FF8000" type="button"><div><div class="swatch-name">Ámbar shader</div><div class="swatch-role">Acento cálido · vec3(1, .5, 0)</div></div><div class="swatch-code">#FF8000 <small>Copiar ↗</small></div></button>
+        <button class="swatch" style="--swatch:#00E5E5;--fg:#07070A" data-color="#00E5E5" type="button"><div><div class="swatch-name">Cian espectral</div><div class="swatch-role">Contrapunto frío · vec3(0, 1, 1)</div></div><div class="swatch-code">#00E5E5 <small>Copiar ↗</small></div></button>
+        <button class="swatch" style="--swatch:#008080;--fg:#FFFFFF" data-color="#008080" type="button"><div><div class="swatch-name">Teal profundo</div><div class="swatch-role">Tono medio / bordes · vec3(0, .5, .5)</div></div><div class="swatch-code">#008080 <small>Copiar ↗</small></div></button>
+        <button class="swatch" style="--swatch:#111117;--fg:#F4F4F6" data-color="#111117" type="button"><div><div class="swatch-name">Grafito vidrio</div><div class="swatch-role">Superficies UI y tarjetas</div></div><div class="swatch-code">#111117 <small>Copiar ↗</small></div></button>
+      </div>
+
+      <div class="roles">
+        <div>
+          <h3>Colores funcionales del ecosistema</h3>
+          <div class="role-colors">
+            <button class="role" data-color="#FF004D" style="--swatch:#FF004D" type="button"><i></i><span>Obras / Firma <code>#FF004D</code></span></button>
+            <button class="role" data-color="#00E5E5" style="--swatch:#00E5E5" type="button"><i></i><span>Recursos / Código <code>#00E5E5</code></span></button>
+            <button class="role" data-color="#FF8000" style="--swatch:#FF8000" type="button"><i></i><span>Chances / Destacado <code>#FF8000</code></span></button>
+            <button class="role" data-color="#008080" style="--swatch:#008080" type="button"><i></i><span>Eventos / Agenda <code>#008080</code></span></button>
+            <button class="role" data-color="#9A9AA8" style="--swatch:#9A9AA8" type="button"><i></i><span>Texto secundario <code>#9A9AA8</code></span></button>
+            <button class="role" data-color="#2A2A35" style="--swatch:#2A2A35" type="button"><i></i><span>Líneas / Divisores <code>#2A2A35</code></span></button>
+          </div>
+          <p class="usage-note">Los colores de categoría aparecen en puntos, etiquetas o detalles puntuales; el fondo y las obras siempre conservan el protagonismo.</p>
+        </div>
+        <div>
+          <h3>Proporción y contraste WCAG</h3>
+          <div class="usage-bar" role="img" aria-label="Proporción sugerida: 66% negro abismo, 18% blanco señal, 9% carmesí poliroso, 4% ámbar shader, 3% cian espectral"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="usage-labels"><span>66% negro</span><span>18% blancos</span><span>9% carmesí</span><span>4% ámbar</span><span>3% cian</span></div>
+          <ul class="contrast-list" id="contrast-list">
+            <li>Blanco señal / Negro abismo <strong data-contrast="#F4F4F6,#07070A"></strong></li>
+            <li>Carmesí poliroso / Negro abismo <strong data-contrast="#FF004D,#07070A"></strong></li>
+            <li>Ámbar shader / Negro abismo <strong data-contrast="#FF8000,#07070A"></strong></li>
+            <li>Cian espectral / Negro abismo <strong data-contrast="#00E5E5,#07070A"></strong></li>
+            <li>Gris interfaz / Grafito <strong data-contrast="#9A9AA8,#111117"></strong></li>
+          </ul>
+          <p class="usage-note">Todas estas parejas superan 4,5:1 (AA/AAA) sobre fondo oscuro. Sobre Carmesí usar blanco puro o negro abismo; sobre Ámbar y Cian usar siempre negro abismo.</p>
+          <button class="secondary" id="download-css" style="margin-top:16px" type="button">Exportar variables CSS ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="normas">
+      <div class="section-head">
+        <h2>Construcción y normas de uso.</h2>
+        <p>Especificaciones geométricas del logotipo oficial ADD con núcleo +. Trazado 100% reproducible en vector sin depender de tipografías instaladas.</p>
+      </div>
+      <div class="guides">
+        <div class="guide">
+          <h3>Retícula y área de respeto</h3>
+          <p>Matriz de 216 × 64 u. Las D usan arcos circulares exactos (R 32 externo / R 19 interno, espesor uniforme 13 u). El + central mide 22 × 22 u (brazos de 8 u, simetría 1:1 exacta) centrado en (36, 46). Mantener un margen libre de <code>x = 16 u</code> (¼ de la altura).</p>
+          <div class="construction">
+            <div class="clearspace">
+              <svg class="logo-svg" viewBox="-1 -1 250 98" role="img" aria-label="Logotipo ADD de 216 por 64 unidades con margen libre de 16 unidades por lado">
+                <rect x="0" y="0" width="248" height="96" fill="none" stroke="#FF004D" stroke-dasharray="3 2" stroke-width=".75"/>
+                <rect x="16" y="16" width="216" height="64" fill="none" stroke="#9A9AA8" stroke-opacity=".55" stroke-width=".5"/>
+                <!-- Guías de centrado del núcleo + -->
+                <line x1="52" y1="16" x2="52" y2="80" stroke="#00E5E5" stroke-opacity=".35" stroke-dasharray="2 2" stroke-width=".5"/>
+                <line x1="16" y1="62" x2="88" y2="62" stroke="#00E5E5" stroke-opacity=".35" stroke-dasharray="2 2" stroke-width=".5"/>
+                <use href="#mark-add" x="16" y="16" width="216" height="64"/>
+                <text x="8" y="11" font-size="7" text-anchor="middle" fill="#FF004D" font-family="monospace">x</text>
+              </svg>
+            </div>
+          </div>
+          <p>Todos los archivos SVG se exportan como trazados geométricos puros con regla de relleno <code>evenodd</code> y sentido de contornos opuesto (compatible con Illustrator, Figma, Inkscape, Three.js y plotters).</p>
+        </div>
+        <div class="guide">
+          <h3>Escala mínima y versión reducida</h3>
+          <p>El monograma <strong>A[+]</strong> mantiene el núcleo + legible incluso en tamaños de favicon y avatar. Usar la versión horizontal desde 72 px y cambiar a A[+] en espacios cuadrados o menores a 64 px.</p>
+          <div class="size-row">
+            <div class="size-sample"><svg class="logo-svg" width="136" viewBox="0 0 216 64" aria-label="Logotipo completo a 136 píxeles" role="img"><use href="#mark-add"/></svg><span>136 px</span></div>
+            <div class="size-sample"><svg class="logo-svg" width="76" viewBox="0 0 216 64" aria-label="Logotipo completo a 76 píxeles" role="img"><use href="#mark-add"/></svg><span>76 px</span></div>
+            <div class="size-sample"><svg class="logo-svg" width="32" viewBox="0 0 72 64" aria-label="Monograma A+ a 32 píxeles" role="img"><use href="#mark-a-plus"/></svg><span>32 px</span></div>
+            <div class="size-sample"><svg class="logo-svg" width="18" viewBox="0 0 72 64" aria-label="Monograma A+ a 18 píxeles" role="img"><use href="#mark-a-plus"/></svg><span>18 px</span></div>
+          </div>
+          <p>Mínimos recomendados en pantalla: 72 px de ancho para ADD y 16 px para A[+]. En impresión: 20 mm y 6 mm respectivamente.</p>
+          <div class="guide-actions">
+            <button class="secondary" type="button" data-download="compact-firma">A[+] 2 tintas ↓</button>
+            <button class="secondary" type="button" data-download="avatar-firma">Avatar 1:1 ↓</button>
+            <button class="secondary" type="button" data-download="add-dark">ADD negro ↓</button>
+            <button class="secondary" type="button" data-download="add-light">ADD blanco ↓</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rules">
+        <div class="rule"><strong>Usar</strong>Versión oficial en 2 tintas (ADD neutro + núcleo + en Carmesí #FF004D, o variantes de evento en Ámbar/Cian) o versión monocromática en 1 tinta. Sobre fondos shaders o fotografía densa, apoyar sobre una placa de vidrio oscuro con margen limpio.</div>
+        <div class="rule"><strong>Evitar</strong>Alargar los brazos del + perdiendo la proporción 1:1, sacar el + fuera de la A, agregar glows, sombras paralelas, gradientes internos o contornos ajenos a la geometría original. Las versiones animadas son extensiones, nunca el archivo maestro.</div>
+      </div>
+
+      <div class="section-head" style="margin-top:37px"><h2>Tipografía.</h2><p>Una familia geométrica limpia para la interfaz comunitaria y una monoespaciada para datos, código y parámetros de shaders.</p></div>
+      <div class="type-layout">
+        <div class="type-card">
+          <div class="type-title"><h3>Inter</h3><span class="mono muted">TÍTULOS / INTERFAZ</span></div>
+          <div class="type-demo">Compartir<br>es sumar.</div>
+          <p>Inter 700–800 para titulares editoriales, 500–600 para navegación y controles de interfaz, 400 para cuerpos de texto. Acompaña al logotipo sin competir con el peso de ADD.</p>
+        </div>
+        <div class="type-card">
+          <div class="type-title"><h3>JetBrains Mono</h3><span class="mono muted">DATA / GLSL / CÓDIGO</span></div>
+          <div class="mono-demo">&gt; arte + data<br>&gt; poliroso5<br>&gt; 0123456789</div>
+          <p>Para metadatos, coordenadas, etiquetas técnicas, nombres de shaders y bloques de código. Fallback del sistema: Cascadia Mono o Consolas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="aplicaciones">
+      <div class="section-head">
+        <h2>La marca en contexto.</h2>
+        <p>Aplicación del nuevo logotipo ADD y la paleta de <code>sancarlopoliroso5</code> en la interfaz de la plataforma y en piezas gráficas de difusión.</p>
+      </div>
+      <div class="applications">
+        <div class="website">
+          <div class="mock-nav">
+            <svg class="logo-svg mock-logo" viewBox="0 0 216 64" aria-label="Logotipo ADD aplicado al encabezado" role="img"><use href="#mark-add"/></svg>
+            <div class="mock-links"><span>Obras</span><span>Recursos</span><span>Chances</span><span>Calendario</span></div>
+            <div class="mock-register">Registrarse</div>
+          </div>
+          <div class="mock-body">
+            <div class="mock-title">Explorá la comunidad.</div>
+            <div class="mock-filters">
+              <div class="mock-filter" style="--dot:#FF004D"><i></i>Obras</div>
+              <div class="mock-filter" style="--dot:#00E5E5"><i></i>Recursos</div>
+              <div class="mock-filter" style="--dot:#FF8000"><i></i>Chances</div>
+              <div class="mock-filter" style="--dot:#008080"><i></i>Eventos</div>
+            </div>
+            <div class="mock-cards">
+              <div class="mock-card"><canvas class="art-sample" id="art1" width="440" height="248" aria-label="Visual generativo en tonos carmesí y ámbar"></canvas><div class="mock-card-text"><strong>Poliroso · estudio generativo</strong><span>Obras · shader GLSL</span></div></div>
+              <div class="mock-card"><canvas class="art-sample" id="art2" width="440" height="248" aria-label="Visual generativo en tonos cian y teal"></canvas><div class="mock-card-text"><strong>Procesos y herramientas</strong><span>Recursos · livecoding</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="social">
+          <svg class="logo-svg poster-pattern" viewBox="0 0 72 64" aria-hidden="true"><use href="#mark-a-plus"/></svg>
+          <div class="poster-top">
+            <svg class="logo-svg" viewBox="0 0 216 64" aria-label="ADD" role="img"><use href="#mark-add"/></svg>
+            <span class="mono">ARTE + COMUNIDAD</span>
+          </div>
+          <h3>El futuro del arte se construye en común.</h3>
+          <div class="poster-bottom"><span>Arte Digital Data<br>Comunidad de artistas digitales</span><span>artedigitaldata.com</span></div>
+        </div>
+      </div>
+      <p class="app-note">Sobre la plataforma, el logotipo convive con la capa de vidrio oscuro y esquinas rectas; en difusión, el Carmesí Poliroso genera alto reconocimiento instantáneo en redes y proyecciones.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <span>Arte Digital Data · Manual de identidad oficial · Paleta sancarlopoliroso5</span>
+      <span class="mono">Revisión 02 · Logo A[+]DD</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const VARIANTS = {
+        full: {
+          title: 'Principal 2 tintas',
+          box: '0 0 216 64',
+          id: 'mark-add',
+          file: 'ADD-logotipo',
+          mono: false,
+          desc: 'SVG 2 tintas · 4 trazados · viewBox 0 0 216 64'
+        },
+        compact: {
+          title: 'Monograma A[+]',
+          box: '0 0 72 64',
+          id: 'mark-a-plus',
+          file: 'ADD-monograma-A-plus',
+          mono: false,
+          desc: 'SVG compacto · 2 trazados · viewBox 0 0 72 64'
+        },
+        mono: {
+          title: 'Monocromático (1 tinta)',
+          box: '0 0 216 64',
+          id: 'mark-add',
+          file: 'ADD-logotipo-mono',
+          mono: true,
+          desc: 'SVG 1 tinta plana · 4 trazados · viewBox 0 0 216 64'
+        },
+        avatar: {
+          title: 'Avatar 1:1 A[+]',
+          box: '0 0 80 80',
+          id: 'mark-avatar',
+          file: 'ADD-avatar-cuadrado',
+          mono: false,
+          desc: 'SVG cuadrado 1:1 · viewBox 0 0 80 80'
+        }
+      };
+
+      const BG_THEMES = {
+        dark:    { base: '#F4F4F6', plusOverride: null,      suffix: 'oscuro' },
+        light:   { base: '#07070A', plusOverride: null,      suffix: 'claro' },
+        crimson: { base: '#07070A', plusOverride: '#FFFFFF', suffix: 'sobre-carmesi' },
+        amber:   { base: '#07070A', plusOverride: '#FFFFFF', suffix: 'sobre-ambar' },
+        shader:  { base: '#F4F4F6', plusOverride: null,      suffix: 'shader' }
+      };
+
+      let selected = 'full';
+      let background = 'dark';
+      let plusColor = '#FF004D';
+      let wireframe = false;
+      let toastTimer;
+
+      const toast = document.getElementById('toast');
+      const testStage = document.getElementById('test-stage');
+      const testMark = document.getElementById('test-mark');
+
+      function notify(message) {
+        toast.textContent = message;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
+      }
+
+      // Genera un SVG 100% autónomo (sin <use>, sin CSS variables, listo para Illustrator/Figma)
+      function buildStandaloneSvg(variantKey, baseColor, accentColor, forceMono) {
+        const v = VARIANTS[variantKey];
+        const sym = document.getElementById(v.id);
+        const isMono = forceMono || v.mono;
+        const clone = sym.cloneNode(true);
+        const plusFill = isMono ? baseColor : accentColor;
+
+        clone.querySelectorAll('path').forEach(p => {
+          const isPlus = p.classList.contains('plus-core');
+          p.setAttribute('fill', isPlus ? plusFill : baseColor);
+          p.removeAttribute('class');
+          p.removeAttribute('stroke');
+          p.removeAttribute('stroke-width');
+          p.removeAttribute('vector-effect');
+        });
+
+        return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + v.box + '" role="img" aria-label="Arte Digital Data — ' + v.title + '">\n  ' +
+          clone.innerHTML.trim().replace(/\n\s+/g, '\n  ') +
+          '\n</svg>\n';
+      }
+
+      function downloadFile(name, contents, type) {
+        const url = URL.createObjectURL(new Blob([contents], { type }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function downloadCurrent() {
+        const v = VARIANTS[selected];
+        const bg = BG_THEMES[background];
+        const effectivePlus = bg.plusOverride || plusColor;
+        const filename = v.file + '-' + bg.suffix + '.svg';
+        downloadFile(filename, buildStandaloneSvg(selected, bg.base, effectivePlus, v.mono), 'image/svg+xml;charset=utf-8');
+        notify('SVG descargado: ' + filename);
+      }
+
+      async function copy(value, message) {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard no disponible');
+          await navigator.clipboard.writeText(value);
+        } catch {
+          const field = document.createElement('textarea');
+          field.value = value;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.left = '-10000px';
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          if (!copied) { notify('No se pudo copiar. Podés descargar el archivo.'); return; }
+        }
+        notify(message);
+      }
+
+      function updateStage() {
+        const v = VARIANTS[selected];
+        const bg = BG_THEMES[background];
+        testMark.setAttribute('viewBox', v.box);
+        testMark.setAttribute('aria-label', 'Vista previa de ' + v.title);
+        testMark.querySelector('use').setAttribute('href', '#' + v.id);
+        testMark.classList.toggle('is-square', selected === 'compact');
+        testMark.classList.toggle('is-mono', v.mono);
+        testMark.style.setProperty('--plus-color', v.mono ? 'currentColor' : (bg.plusOverride || plusColor));
+
+        testStage.className = 'test-stage ' + background + (wireframe ? ' wireframe' : '');
+        document.getElementById('variant-title').textContent = v.title;
+        document.getElementById('variant-description').textContent = v.desc + (wireframe ? ' · MODO VECTOR' : '');
+
+        const swatches = document.getElementById('plus-swatches');
+        swatches.style.opacity = (v.mono || bg.plusOverride) ? '.38' : '1';
+      }
+
+      document.querySelectorAll('[data-variant]').forEach(button => button.addEventListener('click', () => {
+        selected = button.dataset.variant;
+        document.querySelectorAll('[data-variant]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        updateStage();
+      }));
+
+      document.querySelectorAll('[data-bg]').forEach(button => button.addEventListener('click', () => {
+        background = button.dataset.bg;
+        document.querySelectorAll('[data-bg]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        updateStage();
+      }));
+
+      document.querySelectorAll('[data-plus]').forEach(button => button.addEventListener('click', () => {
+        plusColor = button.dataset.plus;
+        document.querySelectorAll('[data-plus]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        if (selected === 'mono') {
+          selected = 'full';
+          document.querySelectorAll('[data-variant]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.variant === 'full')));
+        }
+        updateStage();
+      }));
+
+      document.getElementById('toggle-wire').addEventListener('click', (e) => {
+        wireframe = !wireframe;
+        e.currentTarget.setAttribute('aria-pressed', String(wireframe));
+        updateStage();
+      });
+
+      document.querySelectorAll('[data-download]').forEach(button => button.addEventListener('click', () => {
+        const val = button.dataset.download;
+        if (val === 'add-firma') {
+          downloadFile('ADD-logotipo-oficial-2tintas.svg', buildStandaloneSvg('full', '#F4F4F6', '#FF004D', false), 'image/svg+xml;charset=utf-8');
+          notify('SVG descargado: ADD-logotipo-oficial-2tintas.svg');
+        } else if (val === 'compact-firma') {
+          downloadFile('ADD-monograma-A-plus-2tintas.svg', buildStandaloneSvg('compact', '#F4F4F6', '#FF004D', false), 'image/svg+xml;charset=utf-8');
+          notify('SVG descargado: ADD-monograma-A-plus-2tintas.svg');
+        } else if (val === 'avatar-firma') {
+          downloadFile('ADD-avatar-1x1-2tintas.svg', buildStandaloneSvg('avatar', '#F4F4F6', '#FF004D', false), 'image/svg+xml;charset=utf-8');
+          notify('SVG descargado: ADD-avatar-1x1-2tintas.svg');
+        } else if (val === 'add-dark') {
+          downloadFile('ADD-logotipo-negro.svg', buildStandaloneSvg('mono', '#07070A', '#07070A', true), 'image/svg+xml;charset=utf-8');
+          notify('SVG descargado: ADD-logotipo-negro.svg');
+        } else if (val === 'add-light') {
+          downloadFile('ADD-logotipo-blanco.svg', buildStandaloneSvg('mono', '#F4F4F6', '#F4F4F6', true), 'image/svg+xml;charset=utf-8');
+          notify('SVG descargado: ADD-logotipo-blanco.svg');
+        }
+      }));
+
+      document.getElementById('download-current').addEventListener('click', downloadCurrent);
+      document.getElementById('copy-svg').addEventListener('click', () => {
+        const v = VARIANTS[selected];
+        const bg = BG_THEMES[background];
+        const effectivePlus = bg.plusOverride || plusColor;
+        copy(buildStandaloneSvg(selected, bg.base, effectivePlus, v.mono), 'SVG copiado al portapapeles');
+      });
+
+      document.querySelectorAll('[data-color]').forEach(button => button.addEventListener('click', () => {
+        copy(button.dataset.color, button.dataset.color + ' copiado');
+      }));
+
+      const tokens = {
+        'bg': '#07070A',
+        'surface': '#111117',
+        'text': '#F4F4F6',
+        'text-dim': '#9A9AA8',
+        'line': '#2A2A35',
+        'accent': '#FF004D',
+        'amber': '#FF8000',
+        'cyan': '#00E5E5',
+        'teal': '#008080',
+        'on-accent': '#FFFFFF',
+        'work': '#FF004D',
+        'resource': '#00E5E5',
+        'opportunity': '#FF8000',
+        'event': '#008080'
+      };
+      document.getElementById('download-css').addEventListener('click', () => {
+        downloadFile(
+          'ADD-paleta-sancarlopoliroso5.css',
+          '/* Arte Digital Data — paleta oficial derivada de sancarlopoliroso5 */\n:root {\n' +
+            Object.entries(tokens).map(([key, value]) => '  --add-' + key + ': ' + value + ';').join('\n') +
+            '\n}\n',
+          'text/css;charset=utf-8'
+        );
+        notify('Variables CSS descargadas');
+      });
+
+      const luminance = h => {
+        const channels = h.slice(1).match(/.{2}/g)
+          .map(x => parseInt(x, 16) / 255)
+          .map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
+        return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+      };
+      document.querySelectorAll('[data-contrast]').forEach(el => {
+        const [a, b] = el.dataset.contrast.split(',').map(luminance);
+        el.textContent = ((Math.max(a, b) + .05) / (Math.min(a, b) + .05)).toFixed(2) + ':1';
+      });
+
+      // Render procedural fiel a la estética y colores de sancarlopoliroso5 (cintas de partículas)
+      function drawPolirosoCanvas(id, seedOffset, density) {
+        const canvas = document.getElementById(id);
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(360, Math.floor(rect.width || 640));
+        const h = Math.max(180, Math.floor(rect.height || 300));
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.fillStyle = '#040406';
+        ctx.fillRect(0, 0, w, h);
+
+        const ribbons = [
+          { rgb: [255, 0, 77],  phase: 0.4 + seedOffset, amp: .30, yOff: .36, spread: 46 },
+          { rgb: [216, 0, 64],  phase: 2.0 + seedOffset, amp: .26, yOff: .58, spread: 56 },
+          { rgb: [255, 128, 0], phase: 3.6 + seedOffset, amp: .23, yOff: .52, spread: 34 },
+          { rgb: [0, 128, 128], phase: 4.9 + seedOffset, amp: .29, yOff: .70, spread: 40 },
+          { rgb: [0, 229, 229], phase: 1.3 + seedOffset, amp: .22, yOff: .26, spread: 24 }
+        ];
+
+        let s = 2026 + Math.floor(seedOffset * 137);
+        const rand = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+
+        ribbons.forEach(r => {
+          const [cr, cg, cb] = r.rgb;
+          for (let i = 0; i < density; i++) {
+            const t = i / density;
+            const x = t * w;
+            const wave = Math.sin(t * 5.2 + r.phase) * h * r.amp + Math.cos(t * 11.2 - r.phase * 1.3) * 18;
+            const width = (.32 + .68 * Math.sin(t * Math.PI * 2 + r.phase) ** 2) * r.spread;
+            const y = h * r.yOff + wave + (rand() - .5) * width * 2;
+            const alpha = .16 + rand() * .66;
+            ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + alpha.toFixed(2) + ')';
+            const sz = rand() > .76 ? 1.8 : 1.1;
+            ctx.fillRect(x, y, sz, sz);
+          }
+        });
+      }
+
+      // Ilustraciones procedurales de muestra en las tarjetas del mockup con la paleta del shader
+      function drawCardArt(id, mode) {
+        const canvas = document.getElementById(id), ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const w = canvas.width, h = canvas.height;
+        ctx.fillStyle = '#050508'; ctx.fillRect(0, 0, w, h);
+        ctx.lineWidth = .85;
+        if (mode === 0) {
+          for (let i = 0; i < 68; i++) {
+            const phase = i / 68, base = (phase - .5) * h * 1.2;
+            const hue = (342 + 48 * phase) % 360; // Carmesí -> Ámbar
+            ctx.strokeStyle = 'hsla(' + hue + ', 96%, 54%, ' + (.16 + .56 * Math.sin(Math.PI * phase)) + ')';
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 3) {
+              const u = x / w, env = .45 + .55 * Math.sin(Math.PI * u);
+              const y = h * .52 + base * (.5 + .34 * Math.cos(u * 8.5)) + Math.sin(u * 9 + phase * 7) * 30 * env + Math.sin(u * 18 - phase * 3) * 6;
+              x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        } else {
+          for (let i = 0; i < 40; i++) {
+            const p = i / 39;
+            ctx.strokeStyle = 'hsla(' + (175 + 12 * p) + ', 92%, ' + (38 + 26 * p) + '%, ' + (.25 + .52 * Math.sin(p * Math.PI)) + ')';
+            ctx.beginPath();
+            for (let j = 0; j <= 260; j++) {
+              const t = j / 260 * Math.PI * 2;
+              const r = 18 + i * 3.2 + (11 + i * .16) * Math.sin(t * 5 + p * 5);
+              const x = w * .52 + Math.cos(t) * r * 1.32 + Math.sin(p * 5) * 10;
+              const y = h * .5 + Math.sin(t) * r * .78;
+              j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.closePath(); ctx.stroke();
+          }
+        }
+      }
+
+      function renderCanvases() {
+        drawPolirosoCanvas('hero-shader', 0.3, 1800);
+        drawPolirosoCanvas('stage-shader', 1.4, 1600);
+        drawPolirosoCanvas('palette-shader', 2.5, 1300);
+      }
+
+      updateStage();
+      drawCardArt('art1', 0);
+      drawCardArt('art2', 1);
+      requestAnimationFrame(renderCanvases);
+      window.addEventListener('resize', renderCanvases);
+    })();
+  </script>
+</body>
+</html>
