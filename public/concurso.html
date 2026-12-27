@@ -95,7 +95,7 @@
                                 <div class="flex flex-col">
                                     <label class="block text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-3 ml-1">Archivo de Imagen</label>
                                     <div id="drop-zone" class="relative flex-1 group cursor-pointer border-2 border-dashed border-white/10 rounded-[2rem] p-8 text-center hover:border-yellow-500/50 hover:bg-yellow-500/5 transition-all flex flex-col items-center justify-center">
-                                        <input type="file" id="file-input" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer">
+                                        <input type="file" id="file-input" accept="image/*,.svg,image/svg+xml" class="absolute inset-0 opacity-0 cursor-pointer">
                                         
                                         <div id="preview-container" class="hidden w-full h-full">
                                             <div class="img-container">
@@ -115,7 +115,7 @@
                                             </div>
                                             <div>
                                                 <p class="text-white font-bold">Seleccioná tu imagen</p>
-                                                <p class="text-gray-500 text-sm mt-1">PNG, JPG o WEBP (Máx. 10MB)</p>
+                                                <p class="text-gray-500 text-sm mt-1">PNG, JPG, WEBP o SVG (Máx. 10MB · SVG máx. 2MB)</p>
                                             </div>
                                         </div>
                                     </div>
@@ -561,6 +561,7 @@
 
         let cropper;
         let currentFile;
+        let esArchivoSvg = false;
         let rotation = 0;
 
         function setupUpload() {
@@ -576,8 +577,11 @@
             const form = document.getElementById('contest-form');
 
             const handleFile = (file) => {
-                if (file && file.type.startsWith('image/')) {
+                const nombreArchivo = ((file && file.name) || '').toLowerCase();
+                const esSvg = !!file && (file.type === 'image/svg+xml' || nombreArchivo.endsWith('.svg'));
+                if (file && (file.type.startsWith('image/') || esSvg)) {
                     currentFile = file;
+                    esArchivoSvg = esSvg;
                     const reader = new FileReader();
                     reader.onload = (e) => {
                         previewImg.src = e.target.result;
@@ -586,6 +590,15 @@
 
                         if (cropper) {
                             cropper.destroy();
+                            cropper = null;
+                        }
+                        // Los SVG son vectoriales: van tal cual, sin recorte ni rotación
+                        rotateLeftBtn.style.display = esSvg ? 'none' : '';
+                        rotateRightBtn.style.display = esSvg ? 'none' : '';
+                        cropButton.style.display = esSvg ? 'none' : '';
+                        if (esSvg) {
+                            avisoConcurso('SVG vectorial: se publica tal cual, sin recorte ni rotación.', 'warn');
+                            return;
                         }
                         cropper = new Cropper(previewImg, {
                             aspectRatio: 1, // Puedes ajustar esto según tus necesidades
@@ -600,7 +613,7 @@
                     };
                     reader.readAsDataURL(file);
                 } else {
-                    avisoConcurso('Seleccioná un archivo de imagen válido (PNG, JPG o WEBP).', 'error');
+                    avisoConcurso('Seleccioná un archivo de imagen válido (PNG, JPG, WEBP o SVG).', 'error');
                 }
             };
 
@@ -627,11 +640,15 @@
                 e.stopPropagation();
                 fileInput.value = '';
                 currentFile = null;
+                esArchivoSvg = false;
                 if (cropper) {
                     cropper.destroy();
                     cropper = null;
                 }
                 rotation = 0;
+                rotateLeftBtn.style.display = '';
+                rotateRightBtn.style.display = '';
+                cropButton.style.display = '';
                 previewContainer.classList.add('hidden');
                 uploadPrompt.classList.remove('hidden');
             });
@@ -672,17 +689,20 @@
                 btn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-2"></i>SUBIENDO A LA RED...';
 
                 try {
-                    // Obtener la imagen recortada y rotada del Cropper
-                    const croppedCanvas = cropper.getCroppedCanvas();
-                    const processedBlob = await new Promise(resolve => {
-                        croppedCanvas.toBlob(resolve, currentFile.type);
-                    });
-
-                    // 1. Subir imagen
+                    // 1. Subir imagen: el SVG va tal cual (vectorial); el resto pasa por el recorte del Cropper
                     const formData = new FormData();
-                    formData.append('file', processedBlob, currentFile.name);
-                    formData.append('rotate', rotation.toString());
-                    formData.append('crop', JSON.stringify(cropper.getData())); // Enviar datos de recorte
+                    if (esArchivoSvg) {
+                        formData.append('file', currentFile, currentFile.name);
+                    } else {
+                        if (!cropper) throw new Error('Elegí una imagen válida para tu obra.');
+                        const croppedCanvas = cropper.getCroppedCanvas();
+                        const processedBlob = await new Promise(resolve => {
+                            croppedCanvas.toBlob(resolve, currentFile.type);
+                        });
+                        formData.append('file', processedBlob, currentFile.name);
+                        formData.append('rotate', rotation.toString());
+                        formData.append('crop', JSON.stringify(cropper.getData())); // Enviar datos de recorte
+                    }
 
                     const uploadRes = await apiRequest('/upload', {
                         method: 'POST',
